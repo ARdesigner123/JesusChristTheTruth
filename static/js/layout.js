@@ -134,7 +134,8 @@
         if (e) e.preventDefault();
         const s = J.getSession();
         flushTime(true);
-        if (s) { try { await J.rpc('jct_logout', { p_token: s.token }); } catch (err) { /* ignore */ } }
+        // A saved account stays usable for one-tap login on this device; otherwise end the session on the server too.
+        if (s && !J.isSavedToken(s.token)) { try { await J.rpc('jct_logout', { p_token: s.token }); } catch (err) { /* ignore */ } }
         J.clearSession();
         location.href = 'index.html?skip=1';
     }
@@ -184,6 +185,10 @@
     window.JCTReveal = observeReveals;
     document.addEventListener('DOMContentLoaded', () => observeReveals());
     if (document.readyState !== 'loading') observeReveals();
+
+    // one-off notices carried across a redirect (e.g. after a password reset)
+    const notice = J.store.sget('jct_notice');
+    if (notice) { try { sessionStorage.removeItem('jct_notice'); } catch (e) { /* ignore */ } setTimeout(() => J.toast(notice), 1200); }
 
     // ---------------- Live users modal ----------------
     const liveModal = document.createElement('div');

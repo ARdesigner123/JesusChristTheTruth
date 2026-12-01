@@ -6,6 +6,8 @@
     <title>My Profile · Jesus Christ The Truth</title>
     <meta name="theme-color" content="#090f2e">
     <link rel="icon" href="static/image/jesusLogo.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="static/icons/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -74,6 +76,33 @@
                 <button class="action-tile" id="tile-arena"><i class="fas fa-khanda"></i><strong>Quiz Arena</strong><span>7 difficulties to conquer</span></button>
                 <a class="action-tile" href="quests.html"><i class="fas fa-map"></i><strong>Quests</strong><span>Daily, weekly &amp; monthly</span></a>
                 <a class="action-tile" href="rank.html"><i class="fas fa-crown"></i><strong>Ranks</strong><span>Seeker → Apostle</span></a>
+            </div>
+        </div>
+        <div class="profile-cols security-row">
+            <div class="card security-card" data-reveal="up">
+                <h3><i class="fas fa-shield-heart"></i> Security</h3>
+                <p class="text-muted">Keep your account safe and make sure you can always get back in.</p>
+                <div class="sec-item">
+                    <i class="fas fa-key"></i>
+                    <div><strong>Password</strong><span>Change it any time. Other devices will be signed out.</span></div>
+                    <button class="btn btn-ghost btn-sm" id="btn-change-pass">Change</button>
+                </div>
+                <div class="sec-item">
+                    <i class="fas fa-life-ring" id="rec-icon"></i>
+                    <div><strong>Recovery code</strong><span id="rec-status">Lets you reset a forgotten password by yourself.</span></div>
+                    <button class="btn btn-sm" id="btn-recovery">Create</button>
+                </div>
+            </div>
+
+            <div class="card owner-card" id="owner-card" hidden data-reveal="up">
+                <h3><i class="fas fa-crown"></i> Owner Tools</h3>
+                <p class="text-muted">Help a believer who forgot their password: create a one-time reset code (valid 24 hours) and send it to them privately.</p>
+                <form class="owner-form" id="owner-form" autocomplete="off">
+                    <div class="field" style="margin:0;flex:1"><i class="fas fa-user"></i><input class="input" id="owner-user" placeholder="Their username" autocapitalize="off" spellcheck="false" maxlength="20"></div>
+                    <button class="btn" id="owner-issue"><i class="fas fa-ticket"></i> Create code</button>
+                </form>
+                <h4 class="owner-sub">Reset requests <span class="chip" id="req-count">0</span></h4>
+                <div id="req-list"><div class="skeleton" style="height:50px"></div></div>
             </div>
         </div>
     </section>
@@ -251,10 +280,67 @@
     </div>
 </div>
 
+<!-- Change password -->
+<div class="modal" id="pass-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pass-title">
+        <button class="icon-btn modal-close" data-close aria-label="Close"><i class="fas fa-xmark"></i></button>
+        <h2 class="modal-title" id="pass-title">Change Password</h2>
+        <p class="modal-sub">Other devices will be signed out.</p>
+        <form id="pass-form" autocomplete="on">
+            <input type="text" name="username" id="pass-username" autocomplete="username" hidden>
+            <div class="field"><i class="fas fa-lock-open"></i><input class="input" type="password" id="pass-current" placeholder="Current password" autocomplete="current-password" maxlength="30"></div>
+            <div class="field"><i class="fas fa-lock"></i><input class="input" type="password" id="pass-new" placeholder="New password" autocomplete="new-password" maxlength="30"></div>
+            <div class="field"><i class="fas fa-lock"></i><input class="input" type="password" id="pass-new2" placeholder="Confirm new password" autocomplete="new-password" maxlength="30"></div>
+            <p class="text-muted" style="font-size:.88rem">8–30 characters with upper &amp; lower case, a number and a special character.</p>
+            <div class="form-msg" id="pass-msg"></div>
+            <button class="btn btn-block" id="pass-save"><i class="fas fa-floppy-disk"></i> Save New Password</button>
+        </form>
+    </div>
+</div>
+
+<!-- Recovery code -->
+<div class="modal" id="rec-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="rec-title">
+        <button class="icon-btn modal-close" data-close aria-label="Close"><i class="fas fa-xmark"></i></button>
+        <h2 class="modal-title" id="rec-title">Recovery Code</h2>
+        <div id="rec-step1">
+            <p class="modal-sub">If you ever forget your password, this code lets you reset it yourself. Creating a new code replaces the old one.</p>
+            <div class="field"><i class="fas fa-lock"></i><input class="input" type="password" id="rec-pass" placeholder="Confirm with your password" autocomplete="current-password" maxlength="30"></div>
+            <div class="form-msg" id="rec-msg"></div>
+            <button class="btn btn-block" id="rec-create"><i class="fas fa-life-ring"></i> Create Recovery Code</button>
+        </div>
+        <div id="rec-step2" hidden>
+            <p class="modal-sub">Write it down or save it somewhere safe. <b>It will not be shown again.</b> It works once.</p>
+            <div class="code-display" id="rec-code"></div>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="rec-copy"><i class="fas fa-copy"></i> Copy</button>
+                <button class="btn btn-ghost" id="rec-download"><i class="fas fa-download"></i> Save as file</button>
+                <button class="btn" data-close>I saved it</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Owner: issued reset code -->
+<div class="modal" id="issued-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="issued-title">
+        <button class="icon-btn modal-close" data-close aria-label="Close"><i class="fas fa-xmark"></i></button>
+        <h2 class="modal-title" id="issued-title">Reset Code Created</h2>
+        <p class="modal-sub">Send this to <b id="issued-user"></b> privately (in person, chat or phone). It works once and expires in 24 hours.</p>
+        <div class="code-display" id="issued-code"></div>
+        <textarea class="input issued-msg" id="issued-msg" rows="5" readonly></textarea>
+        <div class="modal-actions">
+            <button class="btn btn-ghost" id="issued-copy-code"><i class="fas fa-copy"></i> Copy code</button>
+            <button class="btn" id="issued-copy-msg"><i class="fas fa-message"></i> Copy message</button>
+        </div>
+    </div>
+</div>
+
 <script src="static/js/config.js"></script>
 <script src="static/js/api.js"></script>
 <script src="static/js/layout.js"></script>
 <script src="static/js/quiz-bank.js"></script>
 <script src="static/js/profile.js"></script>
+<script src="static/js/security.js"></script>
 </body>
 </html>

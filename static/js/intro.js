@@ -220,7 +220,7 @@
             finished = true;
         }
         updateSoundIcon();
-        setTimeout(() => { const u = $('username'); if (u && !$('auth-forms').hidden && matchMedia('(pointer:fine)').matches) u.focus({ preventScroll: true }); }, 2200);
+        setTimeout(() => { const u = $('username'); if (u && !$('view-auth').hidden && matchMedia('(pointer:fine)').matches) u.focus({ preventScroll: true }); }, 2200);
     }
 
     function startPortalCanvas() {
@@ -292,7 +292,15 @@
     const tabs = document.querySelector('.auth-tabs');
     let registerMode = false;
 
-    function setMsg(text, type) { msg.textContent = text || ''; msg.className = 'form-msg ' + (type || ''); }
+    function showView(name) {
+        ['saved', 'auth', 'forgot'].forEach(v => { $('view-' + v).hidden = v !== name; });
+        const el = $('view-' + name);
+        el.classList.remove('view-in'); void el.offsetWidth; el.classList.add('view-in');
+    }
+    function shake() {
+        $('auth-card').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-10px)' }, { transform: 'translateX(10px)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(0)' }], { duration: 420 });
+    }
+    function setMsg(text, type, el) { el = el || msg; el.textContent = text || ''; el.className = 'form-msg ' + (type || ''); }
     function setMode(reg) {
         registerMode = reg;
         tabs.classList.toggle('register', reg);
@@ -306,6 +314,7 @@
         submitBtn.querySelector('i').className = reg ? 'fas fa-dove' : 'fas fa-key';
         passIn.autocomplete = reg ? 'new-password' : 'current-password';
         rules.hidden = !reg;
+        $('btn-forgot').hidden = reg;
         setMsg('');
         checkRules();
     }
@@ -352,10 +361,24 @@
         setTimeout(() => { location.href = /^[\w./?=&-]+$/.test(target) ? target.replace(/^\//, '') : 'main.html'; }, 700);
     }
 
+    // Successful sign-in: store session, optionally remember the account, offer the browser's password save.
+    async function signedIn(data, password, remember) {
+        J.setSession(data, remember);
+        if (remember && !data.is_guest) {
+            J.saveAccount({ username: data.username, token: data.token, is_admin: data.is_admin });
+            J.rpc('jct_user_profile', { p_username: data.username })
+                .then(u => J.saveAccount({ username: data.username, token: data.token, is_admin: data.is_admin, avatar_url: u.avatar_url })).catch(() => { });
+            if (password && window.PasswordCredential && navigator.credentials) {
+                try { await navigator.credentials.store(new PasswordCredential({ id: data.username, password, name: data.username })); } catch (e) { /* user declined */ }
+            }
+        }
+    }
+
     form.addEventListener('submit', async e => {
         e.preventDefault();
         const username = userIn.value.trim();
         const password = passIn.value.trim();
+        const remember = $('remember').checked;
         if (!username || !password) return setMsg('Please enter your username and password.', 'error');
         if (registerMode) {
             const err = J.validateUsername(username) || J.validatePassword(password);
@@ -365,16 +388,15 @@
         setMsg(registerMode ? 'Preparing your place in the Kingdom…' : 'Opening the gates…', 'info');
         try {
             const data = registerMode
-                ? await J.rpc('jct_register', { p_username: username, p_password: password, p_country: await getCountry() })
-                : await J.rpc('jct_login', { p_username: username, p_password: password });
-            J.setSession(data);
+                ? await J.rpc('jct_register', { p_username: username, p_password: password, p_country: await getCountry(), p_remember: remember })
+                : await J.rpc('jct_login', { p_username: username, p_password: password, p_remember: remember });
+            await signedIn(data, password, remember);
             setMsg(registerMode ? 'Welcome to the family! Entering…' : `Welcome back, ${data.username}!`, 'success');
-            if (window.JCTFX) window.JCTFX.burst(innerWidth / 2, innerHeight / 2, 80);
             enterSite();
         } catch (err) {
             setMsg(err.message, 'error');
             J.setLoading(submitBtn, false);
-            $('auth-card').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-10px)' }, { transform: 'translateX(10px)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(0)' }], { duration: 420 });
+            shake();
         }
     });
 
@@ -384,7 +406,7 @@
         setMsg('Entering as a guest…', 'info');
         try {
             const data = await J.rpc('jct_guest_login', { p_country: await getCountry() });
-            J.setSession(data);
+            J.setSession(data, true);
             setMsg(`Welcome, ${data.username}!`, 'success');
             enterSite();
         } catch (err) {
@@ -393,39 +415,165 @@
         }
     });
 
-    // Returning visitor?
+    // ---------------- Saved accounts (one tap) ----------------
+    function renderSaved(list, activeToken) {
+        $('saved-list').innerHTML = list.map(a => `
+            <div class="saved-acc ${a.token === activeToken ? 'active' : ''}" data-user="${J.esc(a.username)}">
+                <button type="button" class="saved-go" aria-label="Continue as ${J.esc(a.username)}">
+                    ${J.avatarHTML({ avatar_url: a.avatar_url, avatar_frame: 'shape-circle', avatar_color: a.is_guest ? 'color-silver' : 'color-gold' }, 'sm')}
+                    <span class="saved-name">${J.esc(a.username)}${a.is_admin ? ' <i class="fas fa-crown"></i>' : ''}</span>
+                    <span class="saved-sub">${a.token === activeToken ? 'Signed in' : a.is_guest ? 'Guest' : 'Tap to continue'}</span>
+                    <i class="fas fa-chevron-right saved-arrow"></i>
+                </button>
+                ${a.is_guest ? '' : `<button type="button" class="icon-btn sm saved-x" title="Remove from this device" aria-label="Remove ${J.esc(a.username)} from this device"><i class="fas fa-xmark"></i></button>`}
+            </div>`).join('');
+    }
+    $('saved-list').addEventListener('click', async e => {
+        const row = e.target.closest('.saved-acc');
+        if (!row) return;
+        const name = row.dataset.user;
+        const acc = J.savedAccounts().find(a => a.username === name);
+        const current = J.getSession();
+        if (e.target.closest('.saved-x')) {
+            if (!await J.confirmDialog(`Remove ${name} from this device?`, 'You will need the password to log in again here.', { ok: 'Remove', danger: true })) return;
+            if (acc) { try { await J.rpc('jct_logout', { p_token: acc.token }); } catch (err) { /* ignore */ } }
+            J.forgetAccount(name);
+            if (current && acc && current.token === acc.token) J.clearSession();
+            return checkExisting();
+        }
+        const go = row.querySelector('.saved-go');
+        go.classList.add('is-loading');
+        if (current && current.username === name && (!acc || current.token === acc.token)) return enterSite();
+        try {
+            const me = await J.rpc('jct_whoami', { p_token: acc.token });
+            if (!me) throw new Error('expired');
+            J.setSession({ token: acc.token, username: me.username, is_guest: me.is_guest, is_admin: me.is_admin }, true);
+            J.saveAccount(Object.assign({}, acc, { username: me.username, is_admin: me.is_admin }));
+            enterSite();
+        } catch (err) {
+            J.forgetAccount(name);
+            go.classList.remove('is-loading');
+            J.toast(`The saved login for ${name} has expired. Please log in with your password.`, 'error');
+            showView('auth'); setMode(false);
+            userIn.value = name; passIn.focus();
+        }
+    });
+    $('btn-other-account').onclick = () => { showView('auth'); setMode(false); userIn.value = ''; userIn.focus(); };
+
+    // Returning visitor? Show the account chooser when we know them.
     async function checkExisting() {
         const s = J.getSession();
-        if (!s) return;
-        try {
-            const me = await J.rpc('jct_whoami', { p_token: s.token });
-            if (!me) { J.clearSession(); return; }
-            J.updateSessionUser({ username: me.username, is_guest: me.is_guest, is_admin: me.is_admin });
-            if (me.is_guest && params.has('register')) return; // guest wants to register
-            $('wb-name').textContent = me.username;
-            $('wb-sub').textContent = me.is_guest ? 'You are browsing as a guest.' : 'Your journey continues where you left it.';
-            if (!me.is_guest) {
-                J.rpc('jct_user_profile', { p_username: me.username })
-                    .then(u => { $('wb-avatar').innerHTML = J.avatarHTML(u, 'lg'); }).catch(() => { });
-            } else {
-                $('wb-avatar').innerHTML = `<div class="avatar-frame lg shape-circle color-silver"><img src="${J.DEFAULT_AVATAR}" alt=""></div>`;
-            }
-            $('auth-forms').hidden = true;
-            $('welcome-back').hidden = false;
-        } catch (e) { /* offline or not configured: just show forms */ }
+        let list = J.savedAccounts();
+        let active = null;
+        if (s) {
+            try {
+                const me = await J.rpc('jct_whoami', { p_token: s.token });
+                if (!me) { J.clearSession(); }
+                else {
+                    J.updateSessionUser({ username: me.username, is_guest: me.is_guest, is_admin: me.is_admin });
+                    if (me.is_guest && params.has('register')) { showView('auth'); setMode(true); return; }
+                    active = s.token;
+                    if (params.has('app')) return enterSite();   // opened from the home-screen app
+                    if (!list.some(a => a.token === s.token)) list = [{ username: me.username, token: s.token, is_admin: me.is_admin, is_guest: me.is_guest }].concat(list);
+                }
+            } catch (e) { /* offline / not configured */ }
+        }
+        if (!list.length) { showView('auth'); return; }
+        renderSaved(list, active);
+        showView('saved');
+        // refresh avatars quietly
+        list.filter(a => !a.is_guest).forEach(a => J.rpc('jct_user_profile', { p_username: a.username }).then(u => {
+            const img = document.querySelector(`.saved-acc[data-user="${CSS.escape(a.username)}"] img`);
+            if (img && u) img.src = J.safeImg(u.avatar_url);
+        }).catch(() => { }));
     }
-    $('wb-continue').onclick = enterSite;
-    $('wb-switch').onclick = async () => {
-        const s = J.getSession();
-        if (s) { try { await J.rpc('jct_logout', { p_token: s.token }); } catch (e) { /* ignore */ } }
-        J.clearSession();
-        $('welcome-back').hidden = true;
-        $('auth-forms').hidden = false;
-        userIn.focus();
+
+    // ---------------- Forgot password ----------------
+    $('btn-forgot').onclick = () => {
+        showView('forgot');
+        $('reset-user').value = userIn.value.trim();
+        $('req-user').value = userIn.value.trim();
+        setFTab('code');
     };
+    document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { showView('auth'); setMode(false); });
+    function setFTab(t) {
+        document.querySelectorAll('[data-ftab]').forEach(x => x.classList.toggle('active', x.dataset.ftab === t));
+        $('reset-form').hidden = t !== 'code';
+        $('request-form').hidden = t !== 'request';
+        setTimeout(() => (t === 'code' ? ($('reset-user').value ? $('reset-code') : $('reset-user')) : $('req-user')).focus(), 50);
+    }
+    document.querySelectorAll('[data-ftab]').forEach(x => x.onclick = () => setFTab(x.dataset.ftab));
+    // format code as XXXX-XXXX-XXXX while typing
+    $('reset-code').addEventListener('input', e => {
+        const raw = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+        e.target.value = raw.match(/.{1,4}/g) ? raw.match(/.{1,4}/g).join('-') : '';
+    });
+
+    $('reset-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const m = $('reset-msg');
+        const user = $('reset-user').value.trim(), code = $('reset-code').value.trim();
+        const p1 = $('reset-pass').value, p2 = $('reset-pass2').value;
+        if (!user || !code) return setMsg('Enter your username and the reset code.', 'error', m);
+        if (code.replace(/[^A-Za-z0-9]/g, '').length !== 12) return setMsg('The code has 12 letters and numbers, like K7QM-29XF-HD3P.', 'error', m);
+        const perr = J.validatePassword(p1);
+        if (perr) return setMsg(perr, 'error', m);
+        if (p1 !== p2) return setMsg('The two passwords do not match.', 'error', m);
+        J.setLoading($('reset-btn'), true);
+        setMsg('Restoring your access…', 'info', m);
+        try {
+            const data = await J.rpc('jct_reset_password', { p_username: user, p_code: code, p_new_password: p1, p_remember: true });
+            await signedIn(data, p1, true);
+            setMsg('Your password has been renewed. Welcome back!', 'success', m);
+            if (data.used_recovery_code) J.store.sset('jct_notice', 'Your recovery code has been used. Create a new one in Profile → Security.');
+            setTimeout(enterSite, 900);
+        } catch (err) {
+            setMsg(err.message, 'error', m);
+            J.setLoading($('reset-btn'), false);
+            shake();
+        }
+    });
+
+    $('request-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const m = $('req-msg');
+        const user = $('req-user').value.trim();
+        if (!user) return setMsg('Please enter your username.', 'error', m);
+        J.setLoading($('req-btn'), true);
+        try {
+            await J.rpc('jct_request_password_reset', { p_username: user, p_note: $('req-note').value.trim() || null });
+            setMsg('Request sent! When the owner gives you your code, come back here and choose “I have a code”.', 'success', m);
+            $('reset-user').value = user;
+        } catch (err) { setMsg(err.message, 'error', m); }
+        J.setLoading($('req-btn'), false);
+    });
+
+    // ---------------- Install as an app ----------------
+    let installEvt = null;
+    const isStandalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        installEvt = e;
+        if (!isStandalone) $('install-box').hidden = false;
+    });
+    if (isIOS && !isStandalone) {
+        $('install-box').hidden = false;
+        $('install-text').innerHTML = 'Tap <i class="fas fa-arrow-up-from-bracket"></i> Share, then “Add to Home Screen”.';
+        $('install-btn').hidden = true;
+    }
+    $('install-btn').onclick = async () => {
+        if (!installEvt) return;
+        installEvt.prompt();
+        try { await installEvt.userChoice; } catch (e) { /* ignore */ }
+        installEvt = null;
+        $('install-box').hidden = true;
+    };
+    window.addEventListener('appinstalled', () => { $('install-box').hidden = true; J.toast('Installed! Open Jesus Christ The Truth from your home screen.', 'success'); });
 
     if (params.has('register')) setMode(true); else setMode(false);
     if (params.has('expired')) setMsg('Your session expired. Please log in again.', 'info');
+    if (params.has('forgot')) { showView('forgot'); setFTab('code'); }
     if (!J.configured) setMsg('Site not connected to Supabase yet — add your keys to static/js/config.js.', 'error');
-    checkExisting();
+    if (!params.has('register') && !params.has('forgot')) checkExisting();
 })();

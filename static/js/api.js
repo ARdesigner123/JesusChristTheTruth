@@ -29,22 +29,30 @@
     };
 
     // ---------- session ----------
-    function getSession() {
-        const token = store.get(TOKEN_KEY);
+    // "Keep me signed in" → localStorage (survives closing the browser).
+    // Otherwise → sessionStorage (cleared when the browser closes).
+    function readFrom(get) {
+        const token = get(TOKEN_KEY);
         if (!token) return null;
         try {
-            const u = JSON.parse(store.get(USER_KEY) || 'null');
+            const u = JSON.parse(get(USER_KEY) || 'null');
             if (!u || !u.username) return null;
             return Object.assign({ token }, u);
         } catch (e) { return null; }
     }
-    function setSession(data) {
-        store.set(TOKEN_KEY, data.token);
-        store.set(USER_KEY, JSON.stringify({
-            username: data.username,
-            is_guest: !!data.is_guest,
-            is_admin: !!data.is_admin
-        }));
+    function sdel(k) { try { sessionStorage.removeItem(k); } catch (e) { /* ignore */ } }
+    function getSession() {
+        return readFrom(store.get) || readFrom(store.sget);
+    }
+    function setSession(data, remember) {
+        if (remember === undefined) {
+            // keep wherever the current session already lives (default: remembered)
+            remember = !(store.sget(TOKEN_KEY) && !store.get(TOKEN_KEY));
+        }
+        const user = JSON.stringify({ username: data.username, is_guest: !!data.is_guest, is_admin: !!data.is_admin });
+        clearSession();
+        if (remember) { store.set(TOKEN_KEY, data.token); store.set(USER_KEY, user); }
+        else { store.sset(TOKEN_KEY, data.token); store.sset(USER_KEY, user); }
         // clean up keys from the old Render-based version
         ['jct_logged_in_user', 'jct_guest_user'].forEach(store.del);
     }
@@ -52,11 +60,29 @@
         const s = getSession();
         if (!s) return;
         setSession(Object.assign({}, s, patch));
+        const acc = savedAccounts().find(a => a.token === s.token);
+        if (acc) saveAccount(Object.assign({}, acc, patch));
     }
     function clearSession() {
-        store.del(TOKEN_KEY);
-        store.del(USER_KEY);
+        store.del(TOKEN_KEY); store.del(USER_KEY);
+        sdel(TOKEN_KEY); sdel(USER_KEY);
     }
+
+    // ---------- saved accounts (one-tap login on this device) ----------
+    const SAVED_KEY = 'jct_saved_accounts';
+    function savedAccounts() {
+        try { const v = JSON.parse(store.get(SAVED_KEY) || '[]'); return Array.isArray(v) ? v.filter(a => a && a.username && a.token) : []; }
+        catch (e) { return []; }
+    }
+    function saveAccount(acc) {
+        const list = savedAccounts().filter(a => a.username.toLowerCase() !== acc.username.toLowerCase());
+        list.unshift({ username: acc.username, token: acc.token, is_admin: !!acc.is_admin, avatar_url: acc.avatar_url || null, saved_at: Date.now() });
+        store.set(SAVED_KEY, JSON.stringify(list.slice(0, 5)));
+    }
+    function forgetAccount(username) {
+        store.set(SAVED_KEY, JSON.stringify(savedAccounts().filter(a => a.username.toLowerCase() !== String(username).toLowerCase())));
+    }
+    function isSavedToken(token) { return savedAccounts().some(a => a.token === token); }
 
     // ---------- RPC ----------
     class ApiError extends Error {
@@ -86,10 +112,16 @@
         if (!res.ok) {
             const msg = (data && (data.message || data.error || data.hint)) || `Request failed (${res.status})`;
             if (/session has expired/i.test(msg)) {
+                const dead = params && params.p_token;
+                if (dead) store.set(SAVED_KEY, JSON.stringify(savedAccounts().filter(a => a.token !== dead)));
                 clearSession();
                 window.dispatchEvent(new CustomEvent('jct:session-expired'));
             }
             throw new ApiError(msg, res.status);
+        }
+        // Some functions answer {error: "..."} instead of failing (so lockout counters are kept).
+        if (data && typeof data === 'object' && !Array.isArray(data) && typeof data.error === 'string' && Object.keys(data).length === 1) {
+            throw new ApiError(data.error, 400);
         }
         return data;
     }
@@ -380,6 +412,7 @@
     window.JCT = {
         configured, rpc, call, ApiError,
         getSession, setSession, updateSessionUser, clearSession, store,
+        savedAccounts, saveAccount, forgetAccount, isSavedToken,
         esc, sanitize, textOf,
         fmtNum, fmtDuration, fmtCountdown, parseDate, timeAgo,
         RANKS, rankFor,
@@ -387,4 +420,9 @@
         toast, rewardBurst, openModal, closeModal, dialog, confirmDialog, promptDialog, setLoading,
         validateUsername, validatePassword
     };
+
+    // ---------- installable app (PWA) ----------
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { }); });
+    }
 })();
