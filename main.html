@@ -39,7 +39,38 @@
             <div class="stat"><span class="num" data-count="topics">—</span><span class="lbl">Topics</span></div>
             <div class="stat"><span class="num" data-count="testimonies">—</span><span class="lbl">Testimonies</span></div>
         </div>
-        <a href="#painting" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+        <a href="#shepherd" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ================= THE GOOD SHEPHERD (interactive 3D) ================= -->
+    <section class="section-tight shepherd-section" id="shepherd">
+        <div class="container">
+            <div class="section-head" data-reveal="up">
+                <span class="eyebrow">Interactive</span>
+                <h2>The Good Shepherd</h2>
+                <p>“I am the good shepherd; I know my sheep and my sheep know me.” — John 10:14<br>
+                   <span class="text-gold">Every sheep in this flock is one of our believers.</span></p>
+            </div>
+            <div class="shepherd-stage gold-edge" id="shepherd-stage" data-reveal="zoom">
+                <canvas aria-label="Interactive 3D scene of Jesus the Good Shepherd with His flock on a heavenly meadow"></canvas>
+                <div class="sh-loading"><span class="sh-spinner"></span><p>Preparing the green pastures…</p></div>
+                <div class="sh-labels" aria-hidden="true"></div>
+                <div class="sh-tip" aria-hidden="true"></div>
+                <div class="sh-hud">
+                    <div class="sh-pill"><i class="fas fa-paw"></i> <b data-sh="count">–</b> sheep in the flock</div>
+                    <div class="sh-pill"><i class="fas fa-heart"></i> <b data-sh="found">0</b> found</div>
+                    <div class="sh-pill sh-lost"><i class="fas fa-magnifying-glass"></i> <span data-sh="lost">All sheep are safe in the fold</span></div>
+                </div>
+                <div class="sh-caption" aria-live="polite"></div>
+                <div class="sh-actions">
+                    <button class="sh-btn" data-sh-act="call"><i class="fas fa-bullhorn"></i><span>Call the flock</span></button>
+                    <button class="sh-btn" data-sh-act="find"><i class="fas fa-binoculars"></i><span>Find the lost sheep</span></button>
+                    <button class="sh-btn" data-sh-act="pasture"><i class="fas fa-seedling"></i><span>Green pastures</span></button>
+                    <button class="sh-btn icon" data-sh-act="reset" aria-label="Reset view" title="Reset view"><i class="fas fa-rotate-left"></i></button>
+                </div>
+            </div>
+            <p class="sh-help" data-reveal="up"><i class="fas fa-hand-pointer"></i> Tap <b>Jesus</b> to call the flock · Tap a <b>sheep</b> to bless it · Tap the <b>meadow</b> to lead them · Drag to look around</p>
+        </div>
     </section>
 
     <!-- ================= PRINCE OF PEACE ================= -->
@@ -247,5 +278,6 @@
 <script src="static/js/api.js"></script>
 <script src="static/js/layout.js"></script>
 <script src="static/js/home.js"></script>
+<script type="module" src="static/js/shepherd3d.js"></script>
 </body>
 </html>
