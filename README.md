@@ -23,7 +23,7 @@ Browser ──► Vercel (static HTML/CSS/JS) ──► Supabase (Postgres + RPC
 | `static/js/api.js` | Supabase client (RPC), sessions, shared helpers |
 | `static/js/layout.js` | Shared navbar, sky background, transitions, presence and active-time tracking |
 | `supabase/schema.sql` | **The whole backend**: tables, security and every server function |
-| `static/js/shepherd3d.js` | The 3D Good Shepherd scene (Three.js, vendored in `static/vendor/three`) |
+| `static/js/shepherd3d.js` | The interactive 3D Good Shepherd scene: Jesus walks where you tap, still waters, day/night, lost sheep, wolves, 12 scripture scrolls and a Shepherd's Journal of achievements (saved per device). Three.js and its glow effect are vendored in `static/vendor/three` |
 | `scripts/write-config.js` | Vercel build step that writes your Supabase keys into `static/js/config.js` |
 
 ## 1. Set up Supabase (one time)
