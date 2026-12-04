@@ -1673,6 +1673,87 @@ begin
     return jsonb_build_object('success', true);
 end $$;
 
+-- ---------------- GOOD SHEPHERD GAME (home page) ----------------
+-- Progress is merged so it can only grow: blessings keep their first date,
+-- scrolls are combined, counters keep the highest value. This means
+-- playing on a phone and a computer never loses anything.
+alter table public.users add column if not exists shepherd jsonb default '{}'::jsonb;
+
+create or replace function jct_private.shepherd_clean(p jsonb) returns jsonb
+language plpgsql immutable set search_path = public as $$
+declare
+    v_ach jsonb := '{}'::jsonb;
+    v_scrolls jsonb;
+    k text;
+    v jsonb;
+begin
+    if p is null or jsonb_typeof(p) <> 'object' then p := '{}'::jsonb; end if;
+    if jsonb_typeof(p->'ach') = 'object' then
+        for k, v in select * from jsonb_each(p->'ach') loop
+            if k in ('found','wolf','walk','waters','dove','fire','night','bless','scrolls')
+               and jsonb_typeof(v) = 'number' and (v)::text ~ '^[0-9]{1,15}$' then
+                v_ach := v_ach || jsonb_build_object(k, (v)::text::bigint);
+            end if;
+        end loop;
+    end if;
+    select coalesce(jsonb_agg(distinct (e)::text::int order by (e)::text::int), '[]'::jsonb) into v_scrolls
+    from jsonb_array_elements(case when jsonb_typeof(p->'scrolls') = 'array' then p->'scrolls' else '[]'::jsonb end) e
+    where jsonb_typeof(e) = 'number' and (e)::text ~ '^[0-9]{1,2}$' and (e)::text::int between 0 and 11;
+    return jsonb_build_object(
+        'ach', v_ach,
+        'scrolls', v_scrolls,
+        'found',  least(greatest(case when jsonb_typeof(p->'found')  = 'number' and (p->>'found')  ~ '^[0-9]{1,9}$' then (p->>'found')::int  else 0 end, 0), 1000000),
+        'wolves', least(greatest(case when jsonb_typeof(p->'wolves') = 'number' and (p->>'wolves') ~ '^[0-9]{1,9}$' then (p->>'wolves')::int else 0 end, 0), 1000000),
+        'walks',  least(greatest(case when jsonb_typeof(p->'walks')  = 'number' and (p->>'walks')  ~ '^[0-9]{1,9}$' then (p->>'walks')::int  else 0 end, 0), 1000000));
+end $$;
+
+create or replace function jct_private.shepherd_merge(a jsonb, b jsonb) returns jsonb
+language plpgsql immutable set search_path = public as $$
+declare
+    x jsonb := jct_private.shepherd_clean(a);
+    y jsonb := jct_private.shepherd_clean(b);
+    v_ach jsonb := x->'ach';
+    k text;
+    v jsonb;
+begin
+    for k, v in select * from jsonb_each(y->'ach') loop
+        if not (v_ach ? k) or (v)::text::bigint < (v_ach->>k)::bigint then
+            v_ach := v_ach || jsonb_build_object(k, v);
+        end if;
+    end loop;
+    return jsonb_build_object(
+        'ach', v_ach,
+        'scrolls', (select coalesce(jsonb_agg(distinct n order by n), '[]'::jsonb)
+                    from (select (e)::text::int n from jsonb_array_elements((x->'scrolls') || (y->'scrolls')) e) t),
+        'found',  greatest((x->>'found')::int,  (y->>'found')::int),
+        'wolves', greatest((x->>'wolves')::int, (y->>'wolves')::int),
+        'walks',  greatest((x->>'walks')::int,  (y->>'walks')::int));
+end $$;
+
+create or replace function public.jct_shepherd_get(p_token text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare s record;
+begin
+    select * into s from jct_private.require_session(p_token, false);
+    return jct_private.shepherd_clean((select shepherd from public.users where username = s.username));
+end $$;
+
+-- Send the progress this device has; get back the combined progress.
+create or replace function public.jct_shepherd_save(p_token text, p_progress jsonb)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+    s record;
+    v jsonb;
+begin
+    select * into s from jct_private.require_session(p_token, false);
+    if length(coalesce(p_progress::text, '')) > 4000 then perform jct_private.fail('Progress data is too large.'); end if;
+    update public.users
+       set shepherd = jct_private.shepherd_merge(shepherd, p_progress)
+     where username = s.username
+    returning shepherd into v;
+    return v;
+end $$;
+
 -- ---------------------------------------------------------------------
 -- PERMISSIONS: only the public jct_* functions are callable by the API.
 -- ---------------------------------------------------------------------

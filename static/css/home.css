@@ -219,6 +219,8 @@
 
 .sh-actions { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 7%; width: fit-content; margin: 0 auto; display: flex; gap: 8px; max-width: calc(100% - 2 * var(--gutter)); overflow-x: auto; scrollbar-width: none; padding: 4px; pointer-events: auto; }
 .sh-actions::-webkit-scrollbar { display: none; }
+@media (min-width: 701px) { .sh-actions { flex-wrap: wrap; justify-content: center; overflow: visible; max-width: min(920px, calc(100% - 2 * var(--gutter))); } }
+@media (min-width: 701px) and (max-width: 1100px) { .sh-btn { padding: 9px 14px; font-size: .78rem; } }
 .sh-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line-strong);
     background: rgba(12, 16, 46, .55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--gold-1); font-family: var(--font-display); font-size: .82rem; letter-spacing: .05em;
     cursor: pointer; transition: transform .25s var(--ease-spring), background .25s, box-shadow .25s; }
@@ -298,4 +300,20 @@
     .sh-actions { gap: 8px; bottom: 6%; }
     .sh-journal { top: 12%; bottom: calc(6% + 62px); right: 50%; translate: 50% 0; }
     .shepherd-stage canvas { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 78%, transparent 100%); }
+}
+/* phones held sideways: very little height, so keep the island and controls on one screen */
+@media (orientation: landscape) and (max-height: 520px) {
+    .shepherd-stage { height: max(340px, calc(100svh - 20px)); margin-top: 0; }
+    .shepherd-stage canvas { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 86%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 86%, transparent 100%); }
+    .sh-hud { top: calc(var(--nav-h) + 6px); gap: 6px; }
+    .sh-pill { font-size: .74rem; padding: 5px 10px; }
+    .sh-pill .sh-pl { display: none; }
+    .sh-btn span { display: none; }
+    .sh-btn { padding: 9px 13px; }
+    .sh-actions { bottom: 3%; }
+    .sh-caption { top: auto; bottom: calc(3% + 54px); padding: 8px 14px; width: min(70%, 560px); }
+    .sh-caption span { font-size: .95rem; }
+    .sh-award { top: 18%; padding: 10px 16px 10px 10px; }
+    .sh-award .medal { width: 40px; height: 40px; font-size: 1.05rem; }
+    .sh-journal { top: calc(var(--nav-h) + 44px); bottom: calc(3% + 52px); right: var(--gutter); translate: none; width: min(340px, 60%); padding: 12px 14px; }
 }

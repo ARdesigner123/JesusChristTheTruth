@@ -101,12 +101,70 @@ function start(THREE, OrbitControls, FX, flockNames) {
         timeBtn: $('[data-sh-act="time"]'), meBtn: $('[data-sh-act="me"]'), findBtn: $('[data-sh-act="find"]')
     };
 
-    // ---------------- saved progress (this device only) ----------------
-    const SAVE_KEY = 'jct_shepherd_v1';
-    let save = { ach: {}, scrolls: [], found: 0, wolves: 0, walks: 0 };
-    try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch (e) { /* private mode */ }
-    if (!Array.isArray(save.scrolls)) save.scrolls = [];
-    const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* ignore */ } };
+    // ---------------- saved progress ----------------
+    // Kept on the device per user, and synced to the account for signed-in
+    // (registered) users so it follows them to every device.
+    const API = window.JCT;
+    const session = API && API.getSession ? API.getSession() : null;
+    const account = session && !session.is_guest && API.configured ? session.username : null;
+    const SAVE_KEY = 'jct_shepherd_v1:' + (session ? session.username : 'visitor');
+    const blank = () => ({ ach: {}, scrolls: [], found: 0, wolves: 0, walks: 0 });
+    // Same rules as the server: only ever grows.
+    const merge = (a, b) => {
+        const out = blank();
+        for (const src of [a, b]) {
+            if (!src || typeof src !== 'object') continue;
+            if (src.ach && typeof src.ach === 'object') {
+                for (const [k, v] of Object.entries(src.ach)) {
+                    if (ACHIEVEMENTS.some(x => x[0] === k) && Number.isFinite(+v) && (!out.ach[k] || +v < out.ach[k])) out.ach[k] = +v;
+                }
+            }
+            if (Array.isArray(src.scrolls)) for (const i of src.scrolls) if (Number.isInteger(i) && i >= 0 && i < VERSES.length && !out.scrolls.includes(i)) out.scrolls.push(i);
+            for (const k of ['found', 'wolves', 'walks']) out[k] = Math.max(out[k], Math.floor(+src[k]) || 0);
+        }
+        out.scrolls.sort((x, y) => x - y);
+        return out;
+    };
+    const readLocal = key => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } };
+    let save = merge(readLocal(SAVE_KEY));
+    // Progress saved by the older version (one shared slot per device) goes to whoever plays first.
+    const legacy = readLocal('jct_shepherd_v1');
+    if (legacy) { save = merge(save, legacy); try { localStorage.removeItem('jct_shepherd_v1'); } catch (e) { /* ignore */ } }
+    const writeLocal = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* ignore */ } };
+    writeLocal();
+
+    let syncTimer = 0, dirty = !!legacy, syncing = false;
+    async function pushProgress(keepalive) {
+        if (!account || !dirty || syncing) return;
+        dirty = false; syncing = !keepalive;
+        try {
+            const merged = await API.call('jct_shepherd_save', { p_progress: save }, { keepalive });
+            if (merged && typeof merged === 'object') { save = merge(save, merged); writeLocal(); refreshProgress(); }
+        } catch (e) { dirty = true; } // offline: try again next time
+        finally { syncing = false; }
+    }
+    const persist = () => {
+        writeLocal();
+        if (!account) return;
+        dirty = true;
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => pushProgress(false), 2500);
+    };
+    function refreshProgress() {
+        renderJournal();
+        try { updateHud(); } catch (e) { /* scene still starting */ }
+    }
+    if (account) {
+        API.call('jct_shepherd_get').then(remote => {
+            save = merge(save, remote);
+            writeLocal();
+            refreshProgress();
+            // this device had something the account didn't: send it up
+            if (JSON.stringify(merge(remote)) !== JSON.stringify(save)) { dirty = true; pushProgress(false); }
+        }).catch(() => { /* offline or database not updated yet: keep playing locally */ });
+        addEventListener('pagehide', () => pushProgress(true));
+        document.addEventListener('visibilitychange', () => { if (document.hidden) pushProgress(true); });
+    }
 
     // ---------------- renderer / scene / camera ----------------
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });

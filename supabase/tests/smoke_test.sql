@@ -192,3 +192,26 @@ begin
     assert public.jct_login('AliceRenamed9', 'Changed9!a') ? 'token', 'changed password works';
     raise notice 'RECOVERY TESTS PASSED';
 end $$;
+
+-- ---------------- Good Shepherd progress ----------------
+do $$
+declare t text; g text; r jsonb;
+begin
+    t := public.jct_register('ShepTest1', 'Passw0rd!')->>'token';
+    r := public.jct_shepherd_get(t);
+    assert r->'scrolls' = '[]'::jsonb and (r->>'found')::int = 0, 'empty progress';
+    r := public.jct_shepherd_save(t, '{"ach":{"found":200,"wolf":50},"scrolls":[3,1,1],"found":4,"wolves":2,"walks":1}');
+    assert r->'scrolls' = '[1,3]'::jsonb and (r->>'found')::int = 4, 'first save';
+    -- another device with less progress must not lower anything
+    r := public.jct_shepherd_save(t, '{"ach":{"found":300,"dove":70,"hack":1},"scrolls":[5,99,-1,"x"],"found":1,"wolves":9,"walks":"lots"}');
+    assert r->'scrolls' = '[1,3,5]'::jsonb, 'scrolls merged, junk dropped';
+    assert (r->>'found')::int = 4 and (r->>'wolves')::int = 9 and (r->>'walks')::int = 1, 'counters keep max';
+    assert (r->'ach'->>'found')::bigint = 200 and r->'ach' ? 'dove' and not (r->'ach' ? 'hack'), 'achievements merged';
+    assert public.jct_shepherd_get(t) = r, 'get returns saved';
+    begin perform public.jct_shepherd_save(t, jsonb_build_object('pad', repeat('x', 5000))); raise exception 'FAIL-size';
+    exception when others then if sqlerrm like 'FAIL%' then raise; end if; end;
+    g := public.jct_guest_login('SG')->>'token';
+    begin perform public.jct_shepherd_save(g, '{}'); raise exception 'FAIL-guest';
+    exception when others then if sqlerrm like 'FAIL%' then raise; end if; end;
+    raise notice 'SHEPHERD TESTS PASSED';
+end $$;
