@@ -354,13 +354,14 @@ begin
     return v_token;
 end $$;
 
--- bcrypt check that also accepts Node's $2b$ / $2y$ hashes
+-- bcrypt check that also accepts hashes made by Node's bcrypt (2b / 2y variants)
 create or replace function jct_private.password_ok(p_hash text, p_password text) returns boolean
 language plpgsql stable set search_path = public, extensions as $$
 declare v_hash text := p_hash;
 begin
     if v_hash is null or v_hash = '' then return false; end if;
-    if v_hash like '$2b$%' or v_hash like '$2y$%' then v_hash := '$2a$' || substr(v_hash, 5); end if;
+    -- turn the 2b / 2y prefix into 2a, which pgcrypto understands
+    if substr(v_hash, 2, 2) in ('2b', '2y') then v_hash := overlay(v_hash placing 'a' from 3 for 1); end if;
     return extensions.crypt(coalesce(p_password, ''), v_hash) = v_hash;
 end $$;
 
