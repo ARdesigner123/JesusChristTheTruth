@@ -53,7 +53,8 @@
 
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+/* clip (not hidden) stops sideways wobble on phones without breaking sticky elements */
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; }
 body {
     margin: 0;
     min-height: 100vh;
@@ -64,6 +65,7 @@ body {
     font-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
     line-height: 1.7;
     overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
@@ -633,6 +635,7 @@ body.modal-locked { overflow: hidden; }
 [data-reveal="down"] { transform: translateY(-46px); }
 [data-reveal="left"] { transform: translateX(-60px); }
 [data-reveal="right"] { transform: translateX(60px); }
+@media (max-width: 700px) { [data-reveal="left"] { transform: translateX(-24px); } [data-reveal="right"] { transform: translateX(24px); } }
 [data-reveal="zoom"] { transform: scale(.88); filter: blur(6px); }
 [data-reveal="blur"] { filter: blur(12px); transform: translateY(20px); }
 [data-reveal].revealed { opacity: 1; transform: none; filter: none; }
