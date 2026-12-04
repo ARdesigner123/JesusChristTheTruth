@@ -504,8 +504,10 @@ begin
         if p_period = 'monthly' then
             assigned := jct_private.quest_pool('monthly');
         else
-            select coalesce(jsonb_agg(q), '[]'::jsonb) into assigned
-            from (select q from jsonb_array_elements(jct_private.quest_pool(p_period)) q order by random() limit 4) s;
+            assigned := (select coalesce(jsonb_agg(pick.quest), '[]'::jsonb)
+                         from (select e.value as quest
+                               from jsonb_array_elements(jct_private.quest_pool(p_period)) as e(value)
+                               order by random() limit 4) as pick);
         end if;
         progress := '{}'::jsonb;
         assigned_date := v_ident::text;
