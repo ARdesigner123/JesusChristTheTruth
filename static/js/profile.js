@@ -34,6 +34,7 @@
     function renderStats(d) {
         if (!d || d.is_guest) return;
         me = d;
+        window.dispatchEvent(new CustomEvent('jct:profile', { detail: d }));
         $('my-name').textContent = d.username;
         $('my-avatar').innerHTML = J.avatarHTML(d, 'xl');
         const rank = J.rankFor(d.xp);

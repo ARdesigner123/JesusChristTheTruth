@@ -35,8 +35,9 @@ begin
 
     r := public.jct_login('AliceTest1', 'Passw0rd!');
     assert r->>'username' = 'AliceTest1', 'login failed';
-    begin perform public.jct_login('AliceTest1', 'WrongPass1!'); raise exception 'FAIL: bad password';
-    exception when raise_exception then raise notice 'ok: %', sqlerrm; end;
+    r := public.jct_login('AliceTest1', 'WrongPass1!');
+    assert r ? 'error' and not (r ? 'token'), 'wrong password must not log in';
+    raise notice 'ok: %', r->>'error';
 
     -- time sync: first sync capped at 30s
     r := public.jct_sync_time(ta, 500);
@@ -138,4 +139,56 @@ begin
     perform public.jct_logout(ta);
     assert public.jct_whoami(ta) is null, 'logout';
     raise notice 'ALL SMOKE TESTS PASSED';
+end $$;
+
+-- password recovery
+do $$
+declare r jsonb; t text; code text; i int;
+begin
+    r := public.jct_register('RecoverMe1', 'Passw0rd!', 'SG'); t := r->>'token';
+    -- personal recovery code
+    begin perform public.jct_create_recovery_code(t, 'wrong'); raise exception 'FAIL-recovery-needs-password';
+    exception when raise_exception then if sqlerrm like 'FAIL%' then raise; end if; end;
+    code := public.jct_create_recovery_code(t, 'Passw0rd!')->>'code';
+    assert code ~ '^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$', 'code format ' || code;
+    assert (public.jct_sync_time(t, 0)->>'has_recovery')::boolean, 'has_recovery';
+    r := public.jct_reset_password('recoverme1', lower(replace(code, '-', ' ')), 'NewPassw0rd!');
+    assert r ? 'token' and (r->>'used_recovery_code')::boolean, 'reset via recovery code: ' || r::text;
+    assert public.jct_whoami(t) is null, 'old sessions signed out';
+    assert public.jct_login('RecoverMe1', 'NewPassw0rd!') ? 'token', 'login with new password';
+    r := public.jct_reset_password('RecoverMe1', code, 'Another1!x');
+    assert r ? 'error', 'recovery code is single-use';
+
+    -- owner flow: request -> owner issues code -> user resets
+    perform public.jct_request_password_reset('RecoverMe1', 'Text me at church');
+    perform public.jct_request_password_reset('NoSuchUser99', 'x');   -- same answer, nothing stored
+    execute 'reset role';   -- test setup only: make BobbyTest2 the owner
+    update public.jct_config set value = (select id::text from public.users where username = 'BobbyTest2') where key = 'owner_id';
+    execute 'set role anon';
+    t := public.jct_login('BobbyTest2', 'Passw0rd!')->>'token';
+    r := public.jct_admin_reset_requests(t);
+    assert jsonb_array_length(r) = 1 and r->0->>'username' = 'RecoverMe1', 'owner sees request ' || r::text;
+    code := public.jct_admin_issue_reset_code(t, 'RecoverMe1')->>'code';
+    -- brute force: 4 wrong codes then the right one still works
+    for i in 1..4 loop r := public.jct_reset_password('RecoverMe1', 'AAAA-AAAA-AAAA', 'Whatever1!'); assert r ? 'error'; end loop;
+    r := public.jct_reset_password('RecoverMe1', code, 'Grace2026!');
+    assert r ? 'token', 'owner reset code works';
+    assert jsonb_array_length(public.jct_admin_reset_requests(t)) = 0, 'request closed';
+    -- 5 wrong codes lock the reset for 15 minutes
+    code := public.jct_admin_issue_reset_code(t, 'RecoverMe1')->>'code';
+    for i in 1..5 loop r := public.jct_reset_password('RecoverMe1', 'AAAA-AAAA-AAAA', 'Whatever1!'); end loop;
+    begin perform public.jct_reset_password('RecoverMe1', code, 'Grace2027!'); raise exception 'FAIL-lock';
+    exception when raise_exception then if sqlerrm like 'FAIL%' then raise; end if; raise notice 'ok: %', sqlerrm; end;
+    -- non-owner cannot issue codes
+    begin perform public.jct_admin_issue_reset_code(public.jct_login('RecoverMe1', 'Grace2026!')->>'token', 'BobbyTest2'); raise exception 'FAIL-admin';
+    exception when raise_exception then if sqlerrm like 'FAIL%' then raise; end if; end;
+    -- login lockout after 8 wrong passwords
+    for i in 1..8 loop r := public.jct_login('RecoverMe1', 'nope'); end loop;
+    begin perform public.jct_login('RecoverMe1', 'Grace2026!'); raise exception 'FAIL-login-lock';
+    exception when raise_exception then if sqlerrm like 'FAIL%' then raise; end if; raise notice 'ok: %', sqlerrm; end;
+    -- change password
+    t := public.jct_login('AliceRenamed9', 'Passw0rd!')->>'token';
+    perform public.jct_change_password(t, 'Passw0rd!', 'Changed9!a');
+    assert public.jct_login('AliceRenamed9', 'Changed9!a') ? 'token', 'changed password works';
+    raise notice 'RECOVERY TESTS PASSED';
 end $$;

@@ -7,6 +7,8 @@
     <meta name="description" content="The true Gospel of Jesus Christ, the Holy Trinity, the Holy Family and the Twelve Apostles.">
     <meta name="theme-color" content="#090f2e">
     <link rel="icon" href="static/image/jesusLogo.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="static/icons/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -37,7 +39,53 @@
             <div class="stat"><span class="num" data-count="topics">—</span><span class="lbl">Topics</span></div>
             <div class="stat"><span class="num" data-count="testimonies">—</span><span class="lbl">Testimonies</span></div>
         </div>
-        <a href="#painting" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+        <a href="#shepherd" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ================= THE GOOD SHEPHERD (interactive 3D) ================= -->
+    <section class="shepherd-section" id="shepherd">
+        <div class="container">
+            <div class="section-head" data-reveal="up">
+                <span class="eyebrow">Interactive</span>
+                <h2>The Good Shepherd</h2>
+                <p>“I am the good shepherd; I know my sheep and my sheep know me.” — John 10:14<br>
+                   <span class="text-gold">Every sheep in this flock is one of our believers.</span></p>
+            </div>
+        </div>
+        <div class="shepherd-stage" id="shepherd-stage" data-reveal="zoom">
+            <canvas aria-label="Interactive 3D scene of Jesus the Good Shepherd with His flock on a floating heavenly meadow"></canvas>
+            <div class="sh-loading"><span class="sh-spinner"></span><p>Preparing the green pastures…</p></div>
+            <div class="sh-labels" aria-hidden="true"></div>
+            <div class="sh-tip" aria-hidden="true"></div>
+            <div class="sh-ui">
+                <div class="sh-hud">
+                    <div class="sh-pill" title="Sheep in the flock"><i class="fas fa-paw"></i> <b data-sh="count">–</b><span class="sh-pl">sheep</span></div>
+                    <div class="sh-pill" title="Lost sheep found"><i class="fas fa-heart"></i> <b data-sh="found">0</b><span class="sh-pl">found</span></div>
+                    <div class="sh-pill" title="Scripture scrolls collected"><i class="fas fa-scroll"></i> <b data-sh="scrolls">0/12</b><span class="sh-pl">scrolls</span></div>
+                    <div class="sh-pill sh-status"><i class="fas fa-shield-heart"></i> <span data-sh="status">All sheep are safe in the fold</span></div>
+                </div>
+                <div class="sh-caption" aria-live="polite"></div>
+                <div class="sh-award" aria-live="polite"></div>
+                <div class="sh-journal" hidden>
+                    <div class="sh-journal-head"><h3><i class="fas fa-book-open"></i> Shepherd’s Journal</h3><button class="sh-x" data-sh-act="journal" aria-label="Close journal"><i class="fas fa-xmark"></i></button></div>
+                    <p class="sh-journal-sub"><b data-sh="done">0</b> of <b data-sh="total">8</b> blessings earned</p>
+                    <ul class="sh-ach"></ul>
+                    <h4>Scrolls of Scripture</h4>
+                    <ol class="sh-verses"></ol>
+                </div>
+                <div class="sh-actions">
+                    <button class="sh-btn" data-sh-act="call"><i class="fas fa-bullhorn"></i><span>Call the flock</span></button>
+                    <button class="sh-btn" data-sh-act="find"><i class="fas fa-binoculars"></i><span>Find the lost</span></button>
+                    <button class="sh-btn" data-sh-act="time"><i class="fas fa-moon"></i><span>Night</span></button>
+                    <button class="sh-btn" data-sh-act="me"><i class="fas fa-location-crosshairs"></i><span>My sheep</span></button>
+                    <button class="sh-btn" data-sh-act="journal"><i class="fas fa-book-open"></i><span>Journal</span></button>
+                    <button class="sh-btn icon" data-sh-act="reset" aria-label="Reset view" title="Reset view"><i class="fas fa-rotate-left"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <p class="sh-help" data-reveal="up"><i class="fas fa-hand-pointer"></i> Tap <b>Jesus</b> to call the flock · Tap the <b>meadow</b> and He walks there, His sheep following · Tap a <b>sheep</b> to bless it · Tap the <b>still waters</b>, the <b>doves</b>, the <b>campfire</b> and the glowing <b>scrolls</b> · Drive away the <b>wolf</b> · Drag to look around</p>
+        </div>
     </section>
 
     <!-- ================= PRINCE OF PEACE ================= -->
@@ -245,5 +293,6 @@
 <script src="static/js/api.js"></script>
 <script src="static/js/layout.js"></script>
 <script src="static/js/home.js"></script>
+<script type="module" src="static/js/shepherd3d.js"></script>
 </body>
 </html>

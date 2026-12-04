@@ -10,6 +10,10 @@
     <meta property="og:description" content="I am the Alpha and the Omega, the First and the Last, the Beginning and the End.">
     <meta property="og:image" content="static/image/jesusLogo.png">
     <link rel="icon" href="static/image/jesusLogo.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="static/icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="JC Truth">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -48,18 +52,18 @@
             </section>
 
             <section class="portal-card glass gold-edge" id="auth-card" aria-label="Sign in">
-                <!-- Returning user -->
-                <div id="welcome-back" class="welcome-back" hidden>
-                    <div class="wb-avatar" id="wb-avatar"></div>
-                    <p class="eyebrow">Welcome back</p>
-                    <h2 id="wb-name">Believer</h2>
-                    <p class="text-muted" id="wb-sub">Your journey continues where you left it.</p>
-                    <button class="btn btn-lg btn-block" id="wb-continue"><i class="fas fa-door-open"></i> Enter</button>
-                    <button class="btn btn-ghost btn-block" id="wb-switch" style="margin-top:10px">Use another account</button>
+
+                <!-- ============ SAVED ACCOUNTS (one-tap) ============ -->
+                <div id="view-saved" class="auth-view" hidden>
+                    <p class="eyebrow center-eyebrow">Welcome back</p>
+                    <h2 class="auth-heading">Choose your account</h2>
+                    <p class="auth-sub text-muted">Saved on this device. Tap to continue — no password needed.</p>
+                    <div class="saved-list" id="saved-list"></div>
+                    <button class="btn btn-ghost btn-block" id="btn-other-account"><i class="fas fa-user-plus"></i> Use another account</button>
                 </div>
 
-                <!-- Login / Register -->
-                <div id="auth-forms">
+                <!-- ============ LOGIN / REGISTER ============ -->
+                <div id="view-auth" class="auth-view">
                     <div class="auth-tabs" role="tablist">
                         <span class="auth-tab-pill"></span>
                         <button class="auth-tab active" role="tab" id="tab-login" aria-selected="true">Login</button>
@@ -68,14 +72,14 @@
                     <h2 class="auth-heading" id="auth-heading">Enter the gates</h2>
                     <p class="auth-sub text-muted" id="auth-sub">Log in to continue your spiritual journey.</p>
 
-                    <form id="auth-form" novalidate>
+                    <form id="auth-form" method="post" action="#" autocomplete="on">
                         <div class="field">
                             <i class="fas fa-user"></i>
-                            <input class="input" type="text" id="username" placeholder="Username" autocomplete="username" maxlength="20" required>
+                            <input class="input" type="text" id="username" name="username" placeholder="Username" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20" required>
                         </div>
                         <div class="field">
                             <i class="fas fa-lock"></i>
-                            <input class="input" type="password" id="password" placeholder="Password" autocomplete="current-password" maxlength="30" required>
+                            <input class="input" type="password" id="password" name="password" placeholder="Password" autocomplete="current-password" maxlength="30" required>
                             <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Show password"><i class="fas fa-eye"></i></button>
                         </div>
 
@@ -87,6 +91,15 @@
                             <li data-rule="pspec">Password has a special character</li>
                         </ul>
 
+                        <div class="auth-row">
+                            <label class="check">
+                                <input type="checkbox" id="remember" checked>
+                                <span class="box"><i class="fas fa-check"></i></span>
+                                <span>Remember me on this device</span>
+                            </label>
+                            <button type="button" class="link-btn" id="btn-forgot">Forgot password?</button>
+                        </div>
+
                         <div class="form-msg" id="auth-msg" role="alert"></div>
                         <button type="submit" class="btn btn-lg btn-block" id="submit-btn"><i class="fas fa-key"></i> <span>Login</span></button>
                     </form>
@@ -94,6 +107,51 @@
                     <div class="or"><span>or</span></div>
                     <button type="button" class="btn btn-ghost btn-block" id="btn-guest"><i class="fas fa-feather"></i> Continue as Guest</button>
                     <p class="guest-note">Guests can read, discuss and chat with GuideBot. Register to earn Holy Power, ranks, quests &amp; friends.</p>
+                </div>
+
+                <!-- ============ FORGOT PASSWORD ============ -->
+                <div id="view-forgot" class="auth-view" hidden>
+                    <button type="button" class="link-btn back-link" data-back><i class="fas fa-arrow-left"></i> Back to login</button>
+                    <div class="forgot-icon"><i class="fas fa-key"></i></div>
+                    <h2 class="auth-heading">Restore your access</h2>
+                    <p class="auth-sub text-muted">“Ask and it will be given to you; seek and you will find.” — Matthew 7:7</p>
+
+                    <div class="tabs forgot-tabs" role="tablist">
+                        <button class="tab active" data-ftab="code" role="tab">I have a code</button>
+                        <button class="tab" data-ftab="request" role="tab">I need a code</button>
+                    </div>
+
+                    <form id="reset-form" autocomplete="on" novalidate>
+                        <div class="field"><i class="fas fa-user"></i>
+                            <input class="input" id="reset-user" name="username" placeholder="Username" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20" required></div>
+                        <div class="field"><i class="fas fa-ticket"></i>
+                            <input class="input code-input" id="reset-code" placeholder="Reset code (e.g. K7QM-29XF-HD3P)" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="16" required></div>
+                        <div class="field"><i class="fas fa-lock"></i>
+                            <input class="input" type="password" id="reset-pass" name="new-password" placeholder="New password" autocomplete="new-password" maxlength="30" required></div>
+                        <div class="field"><i class="fas fa-lock"></i>
+                            <input class="input" type="password" id="reset-pass2" placeholder="Confirm new password" autocomplete="new-password" maxlength="30" required></div>
+                        <p class="hint">8–30 characters with upper &amp; lower case, a number and a special character.</p>
+                        <div class="form-msg" id="reset-msg" role="alert"></div>
+                        <button type="submit" class="btn btn-lg btn-block" id="reset-btn"><i class="fas fa-unlock"></i> Reset &amp; Log In</button>
+                        <p class="hint center">Use the code the site owner gave you, or your own <b>recovery code</b> from your profile.</p>
+                    </form>
+
+                    <form id="request-form" hidden novalidate>
+                        <p class="hint">Accounts here don’t use email, so the site owner will create a one-time reset code for you and send it to you personally.</p>
+                        <div class="field"><i class="fas fa-user"></i>
+                            <input class="input" id="req-user" placeholder="Your username" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20" required></div>
+                        <div class="field"><i class="fas fa-comment-dots"></i>
+                            <input class="input" id="req-note" placeholder="How can the owner reach you? (optional)" maxlength="200"></div>
+                        <div class="form-msg" id="req-msg" role="alert"></div>
+                        <button type="submit" class="btn btn-block" id="req-btn"><i class="fas fa-paper-plane"></i> Ask for a Reset Code</button>
+                    </form>
+                </div>
+
+                <!-- install as app -->
+                <div class="install-box" id="install-box" hidden>
+                    <i class="fas fa-mobile-screen-button"></i>
+                    <div><strong>Add to your home screen</strong><span id="install-text">Open the site like an app, in one tap.</span></div>
+                    <button type="button" class="btn btn-sm" id="install-btn">Install</button>
                 </div>
             </section>
         </main>
