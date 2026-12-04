@@ -32,6 +32,7 @@ Browser ──► Vercel (static HTML/CSS/JS) ──► Supabase (Postgres + RPC
 2. Paste the whole of [`supabase/schema.sql`](supabase/schema.sql) and press **Run**.
    - It works on your **existing** database. It keeps all your users, passwords, posts, friends and stats, and only adds missing tables or columns.
    - It is safe to run again whenever this file changes.
+   - **If you get a strange error** (for example `syntax error at or near "thenticated"` on `LINE 1`), the paste was cut short; this is easy to do on a phone. Run the four smaller files in [`supabase/parts`](supabase/parts) instead, **in order**, each in a fresh query: `part1.sql`, `part2.sql`, `part3.sql`, then `part4.sql`. Each one ends with `-- END OF PART n`. Check that line is at the bottom of the editor before you press Run. Logins only work again once part 4 has run. After editing `schema.sql`, rebuild the parts with `python3 supabase/split_schema.py`.
 3. Go to **Project Settings → API Keys** and copy:
    - the **Project URL** (`https://xxxx.supabase.co`)
    - the **anon / publishable** key.
