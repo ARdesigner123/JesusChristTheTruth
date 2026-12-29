@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Genesis - Jesus Christ The Truth</title>
+    <meta name="description" content="The whole book of Genesis told as a story in thirteen scenes, from Creation to Joseph.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#090f2e">
     <link rel="icon" href="static/image/jesusLogo.png">
@@ -15,122 +16,503 @@
     <link rel="stylesheet" href="static/css/theme.css">
     <link rel="stylesheet" href="static/css/genesis.css">
 </head>
-<body data-page="bible" data-auth="none">
+<body data-page="bible" data-auth="none" class="genesis-page">
 
-    <header class="book-header reveal-element">
-        <a href="bible.html" class="back-arrow" title="Back to Bible Menu">
-            <i class="fas fa-arrow-left"></i>
-        </a>
-        <h1 class="book-title">Bereshit (Genesis)</h1>
-        <div class="title-underline"></div>
-    </header>
+    <!-- moving light that changes with each story (rain for the Flood, stars for Abraham…) -->
+    <canvas class="g-particles" aria-hidden="true"></canvas>
+    <div class="g-progress" aria-hidden="true"><span></span></div>
 
-    <main class="reader-container">
+    <!-- ================= HERO ================= -->
+    <section class="g-hero" id="top">
+        <div class="g-hero-rays" aria-hidden="true"></div>
+        <div class="g-hero-glow" aria-hidden="true"></div>
+        <div class="g-hero-inner">
+            <a href="bible.html" class="g-back"><i class="fas fa-arrow-left"></i> Bible</a>
+            <p class="g-hebrew" lang="he" dir="rtl">בְּרֵאשִׁית</p>
+            <h1 class="g-hero-title" aria-label="Genesis">Genesis</h1>
+            <p class="g-hero-sub">The Book of Beginnings</p>
+            <p class="g-hero-lede">From the first light of creation to Joseph's tears in Egypt: the whole of Genesis, told in thirteen scenes.</p>
+            <a href="#overview" class="g-start"><span>Begin the story</span> <i class="fas fa-chevron-down"></i></a>
+        </div>
+        <div class="g-scroll-cue" aria-hidden="true"><span></span></div>
+    </section>
 
-        <section class="chapter-section">
-            <div class="chapter-header reveal-element">
-                <h2>Chapter 1</h2>
-                <p class="chapter-summary"><strong>Summary:</strong> The creation of the world in six days. God brings order from chaos, separating light from darkness, forming the earth, seas, vegetation, stars, animals, and culminating with the creation of humanity in His own image.</p>
+    <!-- ================= OVERVIEW ================= -->
+    <section class="g-overview" id="overview">
+        <div class="g-overview-inner">
+            <span class="g-eyebrow" data-reveal="up">Genesis in a nutshell</span>
+            <h2 class="g-overview-title" data-reveal="up">Where everything began</h2>
+            <p class="g-overview-text" data-reveal="up">
+                <b>Genesis</b> means “origin”. It is the first book of the Bible and of the Torah, traditionally written by Moses.
+                It answers the biggest questions: where the universe came from, why people are made in God's image, why the world is so broken,
+                and how God began His plan to put it right. Through one family, He promises to bless every nation on earth.
+            </p>
+            <div class="g-stats">
+                <div class="g-stat" data-reveal="zoom"><b data-count="50">50</b><span>chapters</span></div>
+                <div class="g-stat" data-reveal="zoom" style="--d:.1s"><b data-count="4">4</b><span>great events<br><small>Creation · Fall · Flood · Babel</small></span></div>
+                <div class="g-stat" data-reveal="zoom" style="--d:.2s"><b data-count="4">4</b><span>great fathers<br><small>Abraham · Isaac · Jacob · Joseph</small></span></div>
+                <div class="g-stat" data-reveal="zoom" style="--d:.3s"><b data-count="2000">2000</b><span>years or more<br><small>from Adam to Joseph</small></span></div>
             </div>
-
-            <div class="chapter-layout">
-                <div class="verses-column">
-                    <div class="verse reveal-element"><span class="v-num">1</span> In the beginning Elohim created hashomayim <span class="trans">(the heavens, Himel)</span> and haaretz <span class="trans">(the earth)</span>.</div>
-                    <div class="verse reveal-element"><span class="v-num">2</span> And the earth was tohu vavohu <span class="trans">(without form, and void)</span>; and darkness was upon the face of the deep. And the Ruach Elohim was hovering upon the face of the waters.</div>
-                    <div class="verse reveal-element"><span class="v-num">3</span> And Elohim said, Let there be light: and there was light [Tehillim 33:6,9].</div>
-                    <div class="verse reveal-element"><span class="v-num">4</span> And Elohim saw the light, that it was tov <span class="trans">(good)</span>; and Elohim divided the ohr <span class="trans">(light)</span> from the choshech <span class="trans">(darkness)</span>.</div>
-                    <div class="verse reveal-element"><span class="v-num">5</span> And Elohim called the light Yom <span class="trans">(Day)</span>, and the darkness He called Lailah <span class="trans">(Night)</span>. And the erev <span class="trans">(evening)</span> and the boker <span class="trans">(morning)</span> were Yom Echad <span class="trans">(Day One)</span>.</div>
-                    <div class="verse reveal-element"><span class="v-num">6</span> And Elohim said, Let there be a raki’a <span class="trans">(expanse, dome)</span> in the midst of the mayim <span class="trans">(waters)</span>, and let it divide the waters from the waters.</div>
-                    <div class="verse reveal-element"><span class="v-num">7</span> And Elohim made the raki’a, and divided the waters under the raki’a from the waters above the raki’a; and it was so.</div>
-                    <div class="verse reveal-element"><span class="v-num">8</span> And Elohim called the raki’a Shomayim <span class="trans">(Heaven)</span>. And the erev and the boker were Yom Sheni <span class="trans">(Day Two)</span>.</div>
-                    <div class="verse reveal-element"><span class="v-num">9</span> And Elohim said, Let the waters under the heaven be gathered together unto one place, and let the yabashah <span class="trans">(dry land)</span> appear; and it was so.</div>
-                    <div class="verse reveal-element"><span class="v-num">10</span> And Elohim called the yabashah Eretz <span class="trans">(Earth)</span>; and the mikveh <span class="trans">(gathering of waters)</span> called He Seas; and Elohim saw that it was tov.</div>
-                    <div class="verse reveal-element"><span class="v-num">11</span> And Elohim said, Let the earth bring forth vegetation, the herb yielding zera <span class="trans">(seed)</span>, and the fruit tree yielding pri <span class="trans">(fruit)</span>... and it was so.</div>
-                    <div class="verse reveal-element"><span class="v-num">12-13</span> And the earth brought forth vegetation... and Elohim saw that it was tov. And the erev and the boker were Yom Shlishi <span class="trans">(Day Three)</span>.</div>
-                    <div class="verse reveal-element"><span class="v-num">14-19</span> And Elohim said, Let there be lights in the raki’a... to divide the day from the night. He made two great lights and the kokhavim <span class="trans">(stars)</span>. And it was Yom Revi’i <span class="trans">(Day Four)</span>.</div>
-                    <div class="verse reveal-element"><span class="v-num">20-23</span> And Elohim said, Let the waters bring forth abundance of living creatures... and fowl that fly. And Elohim blessed them. And it was Yom Chamishi <span class="trans">(Day Five)</span>.</div>
-                    <div class="verse reveal-element"><span class="v-num">24-25</span> And G-d made the beast of the earth after its kind, and cattle, and everything that creepeth... and G-d saw that it was tov.</div>
-                    <div class="verse reveal-element"><span class="v-num">26</span> And G-d said, Let Us make man in Our tzelem <span class="trans">(image)</span>, after Our demut <span class="trans">(likeness)</span>: and let them have dominion over the fish of the sea, and over the fowl of the air...</div>
-                    <div class="verse reveal-element"><span class="v-num">27</span> So G-d created humankind in His own tzelem, in the tzelem Elohim created He him; zachar <span class="trans">(male)</span> and nekevah <span class="trans">(female)</span> created He them.</div>
-                    <div class="verse reveal-element"><span class="v-num">28-30</span> And G-d blessed them, saying, Be fruitful, multiply, fill the earth, and subdue it... I have given every green herb for food.</div>
-                    <div class="verse reveal-element"><span class="v-num">31</span> And G-d saw every thing that He had made, and, behold, it was tov me’od <span class="trans">(very good)</span>. And the erev and the boker were Yom Shishi <span class="trans">(Day Six)</span>.</div>
-                </div>
-                
-                <div class="image-column">
-                    <div class="sticky-image-frame reveal-element">
-                        <img src="static/image/genesis_ch1.jpg" alt="Creation of the World">
-                        <div class="image-caption">Day 1: "Let there be light."</div>
-                    </div>
+            <div class="g-split" data-reveal="up">
+                <div class="g-split-bar"><span class="a" style="--w:22%"></span><span class="b" style="--w:78%"></span></div>
+                <div class="g-split-labels">
+                    <span><b>Chapters 1–11</b> The beginnings of the world</span>
+                    <span><b>Chapters 12–50</b> The beginnings of God's people</span>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <hr class="chapter-divider">
+    <main class="g-story-wrap">
 
-        <section class="chapter-section">
-            <div class="chapter-header reveal-element">
-                <h2>Chapter 2</h2>
-                <p class="chapter-summary"><strong>Summary:</strong> God rests on the seventh day. A closer look at humanity's creation: God forms man from the dust, places him in the Garden of Eden with the Tree of Life, and creates woman from his rib to be his companion.</p>
+    <section class="g-part" aria-label="Part I">
+        <div class="g-part-inner">
+            <span class="g-part-num">Part I</span>
+            <h2 class="g-part-title">The Beginnings of the World</h2>
+            <p class="g-part-sub">Creation, the Fall, the Flood and Babel: how everything began, and how it went wrong.</p>
+            <span class="g-part-line"></span>
+            <span class="g-part-ch">Chapters 1–11</span>
+        </div>
+    </section>
+    <section class="g-scene left" id="creation" data-mode="light" data-title="In the Beginning" data-num="I" style="--accent: #f6d98b">
+        <div class="g-media" aria-hidden="true">
+            <div class="g-frame">
+                <img src="static/image/genesis/01-creation.webp" srcset="static/image/genesis/01-creation-sm.webp 760w, static/image/genesis/01-creation.webp 1400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: 50% 40%">
+                <div class="g-tint"></div>
             </div>
-
-            <div class="chapter-layout reverse-layout">
-                <div class="verses-column">
-                    <div class="verse reveal-element"><span class="v-num">1</span> Thus HaShomayim and Ha’Aretz were finished, and all the tza’va of them.</div>
-                    <div class="verse reveal-element"><span class="v-num">2</span> And on Yom HaShevi’i <span class="trans">(The Seventh Day)</span> Elohim finished His work which He had made; and He rested on the Yom HaShevi’i from all His work.</div>
-                    <div class="verse reveal-element"><span class="v-num">3</span> Vayevarech Elohim et Yom HaShevi’i, and set it apart as kadosh <span class="trans">(holy)</span>: because in it He had rested.</div>
-                    <div class="verse reveal-element"><span class="v-num">4-6</span> These are the toldot of HaShomayim and Ha’Aretz... a mist went up from the earth, and watered the whole face of the adamah.</div>
-                    <div class="verse reveal-element"><span class="v-num">7</span> And Hashem Elohim formed the adam of the aphar <span class="trans">(dust)</span> min haadamah <span class="trans">(from the ground)</span>, and breathed into his nostrils the nishmat chayyim <span class="trans">(breath of life)</span>; and the adam became a nefesh chayyah <span class="trans">(living soul)</span>.</div>
-                    <div class="verse reveal-element"><span class="v-num">8-9</span> And Hashem Elohim planted a gan <span class="trans">(garden)</span> eastward in Eden; and there He put the adam... the Etz HaChayyim <span class="trans">(Tree of Life)</span> also in the midst of the gan, and the Etz HaDa’as Tov v’Rah <span class="trans">(Tree of Knowledge of Good and Evil)</span>.</div>
-                    <div class="verse reveal-element"><span class="v-num">10-14</span> And a nahar <span class="trans">(river)</span> flowed out of Eden to water the gan; and from there it divided... Pishon, Gihon, Chiddekel <span class="trans">(Tigris)</span>, and Euphrates.</div>
-                    <div class="verse reveal-element"><span class="v-num">15-17</span> And Hashem Elohim put him in the Gan Eden to work it... But of the Etz HaDa’as Tov v’Rah, thou shalt not eat of it; for in the yom that thou eatest thereof thou shalt surely die.</div>
-                    <div class="verse reveal-element"><span class="v-num">18</span> And Hashem Elohim said, It is not tov that the adam should be alone; I will make him an ezer <span class="trans">(a helper)</span> suitable for him.</div>
-                    <div class="verse reveal-element"><span class="v-num">19-20</span> And out of the adamah Hashem Elohim formed every beast... but for Adam there was not found an ezer.</div>
-                    <div class="verse reveal-element"><span class="v-num">21</span> And Hashem Elohim caused a tardemah <span class="trans">(deep sleep)</span> to fall upon the adam... and He took from one of his tzalelot <span class="trans">(ribs)</span>.</div>
-                    <div class="verse reveal-element"><span class="v-num">22-23</span> And the tzela <span class="trans">(rib)</span>... made He an isha <span class="trans">(woman)</span>. And the adam said, This is now etzem <span class="trans">(bone)</span> of my etzem, and basar <span class="trans">(flesh)</span> of my basar.</div>
-                    <div class="verse reveal-element"><span class="v-num">24-25</span> Therefore shall an ish leave his av <span class="trans">(father)</span> and his em <span class="trans">(mother)</span>, and shall cleave unto his isha... And they were both arummim <span class="trans">(naked)</span>, and were not ashamed.</div>
-                </div>
-
-                <div class="image-column">
-                    <div class="sticky-image-frame reveal-element">
-                        <img src="static/image/genesis_ch2.jpg" alt="Creation of Adam and Eve">
-                        <div class="image-caption">The Garden of Eden</div>
-                    </div>
-                </div>
+            <div class="g-shade"></div>
+            <div class="g-numeral">I</div>
+        </div>
+        <div class="g-content">
+            <header class="g-head g-card">
+                <span class="g-chip"><i class="fas fa-book-open"></i> Genesis 1–2</span>
+                <h2 class="g-title-split">In the Beginning</h2>
+                <p class="g-kicker">Six days of creation, and a day of rest</p>
+            </header>
+            <article class="g-story g-card">
+                <p>Out of darkness and empty waters, God simply speaks, and creation appears. Over six days He makes light, the sky and the seas, dry land and every plant, the sun, moon and stars, the birds and the fish, and every animal on the earth.</p>
+                <p>Last of all He makes humanity in His own image, male and female, and blesses them. He looks at everything He has made and calls it <em>very good</em>. On the seventh day He rests and makes that day holy.</p>
+                <p>Chapter 2 tells it up close. God forms Adam from the dust and breathes life into him, then places him in the Garden of Eden. He makes Eve from Adam's side as a partner just right for him.</p>
+            </article>
+            <figure class="g-verse g-card">
+                <blockquote>“In the beginning God created the heaven and the earth.”</blockquote>
+                <figcaption>Genesis 1:1 (KJV)</figcaption>
+            </figure>
+            <p class="g-point g-card"><i class="fas fa-lightbulb"></i> <span><b>Why it matters:</b> Everything has a Creator, and every person carries His image.</span></p>
+            <figure class="g-credit">God separating light from darkness, an engraving by Gustave Doré (public domain)</figure>
+        </div>
+    </section>
+    <section class="g-scene right" id="fall" data-mode="embers" data-title="The Fall" data-num="II" style="--accent: #ff9a7a">
+        <div class="g-media" aria-hidden="true">
+            <div class="g-frame">
+                <img src="static/image/genesis/02-fall.webp" srcset="static/image/genesis/02-fall-sm.webp 760w, static/image/genesis/02-fall.webp 1400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: 50% 35%">
+                <div class="g-tint"></div>
             </div>
-        </section>
-
-        <hr class="chapter-divider">
-
-        <section class="chapter-section">
-            <div class="chapter-header reveal-element">
-                <h2>Chapter 3</h2>
-                <p class="chapter-summary"><strong>Summary:</strong> The serpent deceives Eve, leading to the Fall of humanity. Sin enters the world, Adam and Eve are exiled from the Garden, cursed with pain and toil, yet God gives the very first promise of a future Savior (The Protoevangelium).</p>
+            <div class="g-shade"></div>
+            <div class="g-numeral">II</div>
+        </div>
+        <div class="g-content">
+            <header class="g-head g-card">
+                <span class="g-chip"><i class="fas fa-book-open"></i> Genesis 3</span>
+                <h2 class="g-title-split">The Fall</h2>
+                <p class="g-kicker">One choice that changed the world</p>
+            </header>
+            <article class="g-story g-card">
+                <p>The serpent twists God's word: <em>"Ye shall not surely die."</em> Eve eats the forbidden fruit and gives some to Adam. At once their eyes are opened. They feel shame, hide from God, and blame each other.</p>
+                <p>Sin and death now enter the world. Pain, toil and a cursed ground follow, and the couple are sent out of Eden, with an angel and a flaming sword guarding the way to the Tree of Life.</p>
+                <p>Yet God doesn't abandon them. He clothes them Himself and makes a promise: a descendant of the woman will one day crush the serpent's head. It is the first glimpse of the gospel.</p>
+            </article>
+            <figure class="g-verse g-card">
+                <blockquote>“It shall bruise thy head, and thou shalt bruise his heel.”</blockquote>
+                <figcaption>Genesis 3:15 (KJV)</figcaption>
+            </figure>
+            <p class="g-point g-card"><i class="fas fa-lightbulb"></i> <span><b>Why it matters:</b> Sin breaks everything, but God&#x27;s rescue plan begins in the very same chapter.</span></p>
+            <figure class="g-credit">Adam and Eve driven out of Eden, an engraving by Gustave Doré (public domain)</figure>
+        </div>
+    </section>
+    <section class="g-scene left" id="cain" data-mode="dust" data-title="Cain and Abel" data-num="III" style="--accent: #e0a070">
+        <div class="g-media" aria-hidden="true">
+            <div class="g-frame">
+                <img src="static/image/genesis/03-cain-abel.webp" srcset="static/image/genesis/03-cain-abel-sm.webp 760w, static/image/genesis/03-cain-abel.webp 1400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: 50% 45%">
+                <div class="g-tint"></div>
             </div>
-
-            <div class="chapter-layout">
-                <div class="verses-column">
-                    <div class="verse reveal-element"><span class="v-num">1</span> Now the Nachash <span class="trans">(Serpent)</span> was more arum <span class="trans">(cunning)</span> than any beast... And he said unto the isha, Really? Hath Elohim said, Ye shall not eat of kol etz hagan?</div>
-                    <div class="verse reveal-element"><span class="v-num">2-5</span> The isha said... Elohim hath said, Ye shall not eat of it... lest ye die. And the Nachash said: Ye shall not surely die; for your eyes shall be opened, and ye shall be like Elohim.</div>
-                    <div class="verse reveal-element"><span class="v-num">6</span> And when the isha saw that HaEtz was tov for food... she took of the p’ri <span class="trans">(fruit)</span> thereof, and did eat, and gave also unto her ish with her; and he did eat.</div>
-                    <div class="verse reveal-element"><span class="v-num">7-10</span> And the eyes of them both were opened... they heard the kol <span class="trans">(voice)</span> of Hashem Elohim walking in the gan... And HaAdam said, I hid because I was eirom <span class="trans">(naked)</span>.</div>
-                    <div class="verse reveal-element"><span class="v-num">11-13</span> And He said... Hast thou eaten of HaEtz? HaAdam said, The isha gave me... The isha said, The Nachash beguiled me.</div>
-                    <div class="verse reveal-element"><span class="v-num">14-15</span> And Hashem Elohim said unto the Nachash... arur <span class="trans">(cursed)</span> art thou. And I will put eivah <span class="trans">(enmity)</span> between thee and HaIsha, and between thy zera <span class="trans">(seed)</span> and her Zera; it shall crush thy rosh <span class="trans">(head)</span>, and thou shalt strike his akev <span class="trans">(heel)</span>.</div>
-                    <div class="verse reveal-element"><span class="v-num">16</span> Unto HaIsha He said, I will greatly multiply thy itzavon <span class="trans">(pain)</span> and thy childbearing.</div>
-                    <div class="verse reveal-element"><span class="v-num">17-19</span> And unto Adam He said... arurah <span class="trans">(cursed)</span> is haadamah because of thee; in sweat of thy brow shalt thou eat lechem <span class="trans">(bread)</span>, till thou return unto haadamah... for aphar <span class="trans">(dust)</span> thou art, and unto aphar shalt thou return.</div>
-                    <div class="verse reveal-element"><span class="v-num">20-21</span> And HaAdam called the shem of his isha Chavah <span class="trans">(Eve)</span>... Unto Adam also and his isha did Hashem Elohim make kesonos ohr <span class="trans">(garments of skin)</span>, and clothed them.</div>
-                    <div class="verse reveal-element"><span class="v-num">22-24</span> And Hashem Elohim said... lest he put forth his yad, and take of HaEtz HaChayyim, and live forever. So He drove out HaAdam; and placed... a flaming cherev <span class="trans">(sword)</span> to guard the Way of the Tree of Life.</div>
-                </div>
-
-                <div class="image-column">
-                    <div class="sticky-image-frame reveal-element">
-                        <img src="static/image/genesis_ch3.jpg" alt="The Fall and Exile">
-                        <div class="image-caption">The Exile from Eden</div>
-                    </div>
-                </div>
+            <div class="g-shade"></div>
+            <div class="g-numeral">III</div>
+        </div>
+        <div class="g-content">
+            <header class="g-head g-card">
+                <span class="g-chip"><i class="fas fa-book-open"></i> Genesis 4–5</span>
+                <h2 class="g-title-split">Cain and Abel</h2>
+                <p class="g-kicker">The first brothers, and the first murder</p>
+            </header>
+            <article class="g-story g-card">
+                <p>Outside Eden, sin spreads fast. Both brothers bring offerings, and God accepts Abel's but not Cain's. God warns Cain that sin is crouching at his door, but in jealous anger he kills his brother in the field.</p>
+                <p><em>"Am I my brother's keeper?"</em> Cain asks. God sends him out as a wanderer, yet still puts a mark on him so that no one will kill him.</p>
+                <p>Humanity multiplies. Chapter 5 traces the family line from Adam to Noah, including Enoch, who "walked with God" and was taken by Him without dying.</p>
+            </article>
+            <figure class="g-verse g-card">
+                <blockquote>“The voice of thy brother&#x27;s blood crieth unto me from the ground.”</blockquote>
+                <figcaption>Genesis 4:10 (KJV)</figcaption>
+            </figure>
+            <p class="g-point g-card"><i class="fas fa-lightbulb"></i> <span><b>Why it matters:</b> Sin grows from the heart to the whole family, but God keeps showing mercy.</span></p>
+            <figure class="g-credit">Cain and Abel offering their sacrifices, an engraving by Gustave Doré (public domain)</figure>
+        </div>
+    </section>
+    <section class="g-scene right" id="flood" data-mode="rain" data-title="Noah and the Flood" data-num="IV" style="--accent: #9fd0ff">
+        <div class="g-media" aria-hidden="true">
+            <div class="g-frame">
+                <img src="static/image/genesis/04-flood.webp" srcset="static/image/genesis/04-flood-sm.webp 760w, static/image/genesis/04-flood.webp 1400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: 50% 50%">
+                <div class="g-tint"></div>
             </div>
-        </section>
-
+            <div class="g-rainbow" aria-hidden="true"></div>
+            <div class="g-shade"></div>
+            <div class="g-numeral">IV</div>
+        </div>
+        <div class="g-content">
+            <header class="g-head g-card">
+                <span class="g-chip"><i class="fas fa-book-open"></i> Genesis 6–9</span>
+                <h2 class="g-title-split">Noah and the Flood</h2>
+                <p class="g-kicker">Judgement, rescue and a rainbow</p>
+            </header>
+            <article class="g-story g-card">
+                <p>The earth fills with violence, and God is grieved that He made mankind. But Noah finds favour with Him. At God's command Noah builds a huge ark and brings his family and pairs of every animal on board.</p>
+                <p>The rain falls for forty days and the waters cover even the mountains. Only those in the ark survive. Months later, a dove returns with a fresh olive leaf, and Noah steps out onto a washed-clean earth.</p>
+                <p>Noah builds an altar, and God makes a covenant with every living thing: never again will a flood destroy the earth. The rainbow in the clouds is the sign of that promise.</p>
+            </article>
+            <figure class="g-verse g-card">
+                <blockquote>“I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth.”</blockquote>
+                <figcaption>Genesis 9:13 (KJV)</figcaption>
+            </figure>
+            <p class="g-point g-card"><i class="fas fa-lightbulb"></i> <span><b>Why it matters:</b> God judges evil, yet He saves those who trust Him and keeps His promises.</span></p>
+            <figure class="g-credit">The world destroyed by water, an engraving by Gustave Doré (public domain)</figure>
+        </div>
+    </section>
+    <section class="g-scene left" id="babel" data-mode="dust" data-title="The Tower of Babel" data-num="V" style="--accent: #e8b878">
+        <div class="g-media" aria-hidden="true">
+            <div class="g-frame">
+                <img src="static/image/genesis/05-babel.webp" srcset="static/image/genesis/05-babel-sm.webp 760w, static/image/genesis/05-babel.webp 1400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: 50% 30%">
+                <div class="g-tint"></div>
+            </div>
+            <div class="g-shade"></div>
+            <div class="g-numeral">V</div>
+        </div>
+        <div class="g-content">
+            <header class="g-head g-card">
+                <span class="g-chip"><i class="fas fa-book-open"></i> Genesis 10–11</span>
+                <h2 class="g-title-split">The Tower of Babel</h2>
+                <p class="g-kicker">A city built to reach heaven</p>
+            </header>
+            <article class="g-story g-card">
+                <p>Noah's descendants spread out and become the nations of the world (chapter 10). But at Babel, people unite to build a city and a tower reaching to the heavens, <em>"to make us a name."</em></p>
+                <p>God comes down, confuses their language so they can no longer understand each other, and scatters them across the earth. Their proud project is left unfinished.</p>
+                <p>Then the story narrows. A family tree runs from Noah's son Shem to one man in the city of Ur: Abram.</p>
+            </article>
+            <figure class="g-verse g-card">
+                <blockquote>“Let us build us a city and a tower, whose top may reach unto heaven; and let us make us a name.”</blockquote>
+                <figcaption>Genesis 11:4 (KJV)</figcaption>
+            </figure>
+            <p class="g-point g-card"><i class="fas fa-lightbulb"></i> <span><b>Why it matters:</b> Human pride tries to climb up to heaven. In the next chapter God comes down to one man instead.</span></p>
+            <figure class="g-credit">The confusion of tongues at Babel, an engraving by Gustave Doré (public domain)</figure>
+        </div>
+    </section>
+    <section class="g-part" aria-label="Part II">
+        <div class="g-part-inner">
+            <span class="g-part-num">Part II</span>
+            <h2 class="g-part-title">The Beginnings of a Family</h2>
+            <p class="g-part-sub">God chooses Abraham, and through four generations (Abraham, Isaac, Jacob and Joseph) He begins His plan to bless every nation.</p>
+            <span class="g-part-line"></span>
+            <span class="g-part-ch">Chapters 12–50</span>
+        </div>
+    </section>
+    <section class="g-scene right" id="abraham" data-mode="stars" data-title="The Call of Abraham" data-num="VI" style="--accent: #c9b8ff">
+        <div class="g-media" aria-hidden="true">
+            <div class="g-frame">
+                <img src="static/image/genesis/06-abraham.webp" srcset="static/image/genesis/06-abraham-sm.webp 760w, static/image/genesis/06-abraham.webp 1400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: 50% 45%">
+                <div class="g-tint"></div>
+            </div>
+            <div class="g-shade"></div>
+            <div class="g-numeral">VI</div>
+        </div>
+        <div class="g-content">
+            <header class="g-head g-card">
+                <span class="g-chip"><i class="fas fa-book-open"></i> Genesis 12–15</span>
+                <h2 class="g-title-split">The Call of Abraham</h2>
+                <p class="g-kicker">Leave everything, and trust the promise</p>
+            </header>
+            <article class="g-story g-card">
+                <p>God tells Abram to leave his country and family for a land He will show him. He promises to make him a great nation and to bless all the families of the earth through him. At seventy-five, Abram goes.</p>
+                <p>Abram isn't perfect. In Egypt he lies about his wife Sarai to protect himself, yet God protects them both. He rescues his nephew Lot and is blessed by Melchizedek, the priest-king of Salem.</p>
+                <p>One night God takes him outside: <em>"Look now toward heaven, and tell the stars… so shall thy seed be."</em> Childless Abram believes, and God seals the promise with a covenant.</p>
+            </article>
+            <figure class="g-verse g-card">
+                <blockquote>“And he believed in the LORD; and he counted it to him for righteousness.”</blockquote>
+                <figcaption>Genesis 15:6 (KJV)</figcaption>
+            </figure>
+            <p class="g-point g-card"><i class="fas fa-lightbulb"></i> <span><b>Why it matters:</b> God makes people right with Him through faith in His promise.</span></p>
+            <figure class="g-credit">Abram journeying into the land of Canaan, an engraving by Gustave Doré (public domain)</figure>
+        </div>
+    </section>
+    <section class="g-scene left" id="sodom" data-mode="embers" data-title="Hagar, the Covenant and Sodom" data-num="VII" style="--accent: #ffb36b">
+        <div class="g-media" aria-hidden="true">
+            <div class="g-frame">
+                <img src="static/image/genesis/07-sodom.webp" srcset="static/image/genesis/07-sodom-sm.webp 760w, static/image/genesis/07-sodom.webp 1400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: 50% 40%">
+                <div class="g-tint"></div>
+            </div>
+            <div class="g-shade"></div>
+            <div class="g-numeral">VII</div>
+        </div>
+        <div class="g-content">
+            <header class="g-head g-card">
+                <span class="g-chip"><i class="fas fa-book-open"></i> Genesis 16–19</span>
+                <h2 class="g-title-split">Hagar, the Covenant and Sodom</h2>
+                <p class="g-kicker">Impatience, a new name and a city on fire</p>
+            </header>
+            <article class="g-story g-card">
+                <p>Tired of waiting, Sarai gives her servant Hagar to Abram, and Ishmael is born. When Hagar flees into the desert, God finds her. She calls Him <em>"the God who sees me."</em></p>
+                <p>God renames Abram as Abraham, "father of many", and Sarai as Sarah, and gives circumcision as the sign of His covenant. Three heavenly visitors promise that old Sarah will have a son within a year. She laughs.</p>
+                <p>Abraham pleads with God for the wicked city of Sodom. Not even ten righteous people are found there. Angels rush Lot's family out before fire falls, but Lot's wife looks back and becomes a pillar of salt.</p>
+            </article>
+            <figure class="g-verse g-card">
+                <blockquote>“Is any thing too hard for the LORD?”</blockquote>
+                <figcaption>Genesis 18:14 (KJV)</figcaption>
+            </figure>
+            <p class="g-point g-card"><i class="fas fa-lightbulb"></i> <span><b>Why it matters:</b> God is patient and just, and nothing He promises is impossible for Him.</span></p>
+            <figure class="g-credit">Lot and his family escaping Sodom, an engraving by Gustave Doré (public domain)</figure>
+        </div>
+    </section>
+    <section class="g-scene right" id="isaac" data-mode="light" data-title="Isaac, the Son of Promise" data-num="VIII" style="--accent: #f6d98b">
+        <div class="g-media" aria-hidden="true">
+            <div class="g-frame">
+                <img src="static/image/genesis/08-isaac.webp" srcset="static/image/genesis/08-isaac-sm.webp 760w, static/image/genesis/08-isaac.webp 1400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: 50% 35%">
+                <div class="g-tint"></div>
+            </div>
+            <div class="g-shade"></div>
+            <div class="g-numeral">VIII</div>
+        </div>
+        <div class="g-content">
+            <header class="g-head g-card">
+                <span class="g-chip"><i class="fas fa-book-open"></i> Genesis 20–23</span>
+                <h2 class="g-title-split">Isaac, the Son of Promise</h2>
+                <p class="g-kicker">Laughter, and the hardest test</p>
+            </header>
+            <article class="g-story g-card">
+                <p>Just as God said, Sarah gives birth to Isaac, whose name means "laughter", when Abraham is a hundred years old.</p>
+                <p>Then God tests Abraham: take your only son, whom you love, and offer him on Mount Moriah. Isaac carries the wood up the mountain and asks where the lamb is. Abraham answers that God will provide.</p>
+                <p>As Abraham raises the knife, the angel of the LORD stops him. A ram caught in a thicket takes Isaac's place. Abraham names the place <em>"The LORD will provide."</em> Later Sarah dies, and Abraham buys a field in Canaan to bury her.</p>
+            </article>
+            <figure class="g-verse g-card">
+                <blockquote>“My son, God will provide himself a lamb for a burnt offering.”</blockquote>
+                <figcaption>Genesis 22:8 (KJV)</figcaption>
+            </figure>
+            <p class="g-point g-card"><i class="fas fa-lightbulb"></i> <span><b>Why it matters:</b> A father offers his beloved son, and God provides a substitute. It is a picture of the cross.</span></p>
+            <figure class="g-credit">Abraham about to sacrifice Isaac, an engraving by Gustave Doré (public domain)</figure>
+        </div>
+    </section>
+    <section class="g-scene left" id="jacob" data-mode="dust" data-title="Rebekah, Esau and Jacob" data-num="IX" style="--accent: #d8c08a">
+        <div class="g-media" aria-hidden="true">
+            <div class="g-frame">
+                <img src="static/image/genesis/09-jacob-esau.webp" srcset="static/image/genesis/09-jacob-esau-sm.webp 760w, static/image/genesis/09-jacob-esau.webp 1400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: 50% 40%">
+                <div class="g-tint"></div>
+            </div>
+            <div class="g-shade"></div>
+            <div class="g-numeral">IX</div>
+        </div>
+        <div class="g-content">
+            <header class="g-head g-card">
+                <span class="g-chip"><i class="fas fa-book-open"></i> Genesis 24–27</span>
+                <h2 class="g-title-split">Rebekah, Esau and Jacob</h2>
+                <p class="g-kicker">Twins who fought from the womb</p>
+            </header>
+            <article class="g-story g-card">
+                <p>Abraham's servant prays at a well for a wife for Isaac, and Rebekah appears, offering water to him and his camels. She agrees to go, and Isaac loves her.</p>
+                <p>Rebekah has twins who struggle even before birth. God tells her that the elder will serve the younger. Esau grows up a rugged hunter and Jacob a quiet man. Hungry Esau trades his birthright for a bowl of stew.</p>
+                <p>Years later, with Rebekah's help, Jacob dresses as Esau and tricks his blind father into giving him the family blessing. Esau vows revenge, and Jacob has to flee.</p>
+            </article>
+            <figure class="g-verse g-card">
+                <blockquote>“Two nations are in thy womb… and the elder shall serve the younger.”</blockquote>
+                <figcaption>Genesis 25:23 (KJV)</figcaption>
+            </figure>
+            <p class="g-point g-card"><i class="fas fa-lightbulb"></i> <span><b>Why it matters:</b> God&#x27;s purposes stand, even through flawed and scheming people.</span></p>
+            <figure class="g-credit">Isaac blessing Jacob, an engraving by Gustave Doré (public domain)</figure>
+        </div>
+    </section>
+    <section class="g-scene right" id="ladder" data-mode="rising" data-title="Jacob Becomes Israel" data-num="X" style="--accent: #b8d4ff">
+        <div class="g-media" aria-hidden="true">
+            <div class="g-frame">
+                <img src="static/image/genesis/10-jacob-ladder.webp" srcset="static/image/genesis/10-jacob-ladder-sm.webp 760w, static/image/genesis/10-jacob-ladder.webp 1400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: 50% 30%">
+                <div class="g-tint"></div>
+            </div>
+            <div class="g-shade"></div>
+            <div class="g-numeral">X</div>
+        </div>
+        <div class="g-content">
+            <header class="g-head g-card">
+                <span class="g-chip"><i class="fas fa-book-open"></i> Genesis 28–36</span>
+                <h2 class="g-title-split">Jacob Becomes Israel</h2>
+                <p class="g-kicker">A stairway to heaven and a night of wrestling</p>
+            </header>
+            <article class="g-story g-card">
+                <p>On the run, Jacob sleeps with a stone for a pillow and dreams of a stairway reaching heaven, with angels going up and down. God stands above it and gives Jacob the same promise He gave Abraham.</p>
+                <p>In Haran the deceiver is deceived. His uncle Laban gives him Leah instead of Rachel, and Jacob works fourteen years for the woman he loves. His family grows into the twelve sons who will become the tribes of Israel.</p>
+                <p>Heading home, Jacob wrestles all night with a mysterious man and won't let go until he is blessed. God renames him <em>Israel</em>, "he struggles with God". The next day Esau runs to embrace him.</p>
+            </article>
+            <figure class="g-verse g-card">
+                <blockquote>“Behold, I am with thee, and will keep thee in all places whither thou goest.”</blockquote>
+                <figcaption>Genesis 28:15 (KJV)</figcaption>
+            </figure>
+            <p class="g-point g-card"><i class="fas fa-lightbulb"></i> <span><b>Why it matters:</b> God pursues the restless and changes their name and their heart.</span></p>
+            <figure class="g-credit">Jacob&#x27;s dream of a ladder to heaven, an engraving by Gustave Doré (public domain)</figure>
+        </div>
+    </section>
+    <section class="g-scene left" id="joseph" data-mode="dust" data-title="Joseph and His Brothers" data-num="XI" style="--accent: #e6c27a">
+        <div class="g-media" aria-hidden="true">
+            <div class="g-frame">
+                <img src="static/image/genesis/11-joseph-sold.webp" srcset="static/image/genesis/11-joseph-sold-sm.webp 760w, static/image/genesis/11-joseph-sold.webp 1400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: 50% 45%">
+                <div class="g-tint"></div>
+            </div>
+            <div class="g-shade"></div>
+            <div class="g-numeral">XI</div>
+        </div>
+        <div class="g-content">
+            <header class="g-head g-card">
+                <span class="g-chip"><i class="fas fa-book-open"></i> Genesis 37–38</span>
+                <h2 class="g-title-split">Joseph and His Brothers</h2>
+                <p class="g-kicker">A special coat, big dreams and a pit</p>
+            </header>
+            <article class="g-story g-card">
+                <p>Jacob loves Joseph more than his other sons and gives him a richly coloured robe. Joseph dreams that his family will bow down to him, and his brothers' jealousy turns to hatred.</p>
+                <p>When Joseph comes to check on them in the fields, they throw him into a dry pit and sell him for twenty pieces of silver to traders heading for Egypt. They dip his robe in goat's blood, and Jacob mourns his son as dead.</p>
+                <p>Chapter 38 pauses to tell of Judah and Tamar. It is a messy story, but their son Perez begins the family line of King David, and of Jesus.</p>
+            </article>
+            <figure class="g-verse g-card">
+                <blockquote>“Behold, this dreamer cometh.”</blockquote>
+                <figcaption>Genesis 37:19 (KJV)</figcaption>
+            </figure>
+            <p class="g-point g-card"><i class="fas fa-lightbulb"></i> <span><b>Why it matters:</b> Rejected by his own brothers, Joseph is not forgotten by God.</span></p>
+            <figure class="g-credit">Joseph sold by his brothers, an engraving by Gustave Doré (public domain)</figure>
+        </div>
+    </section>
+    <section class="g-scene right" id="egypt" data-mode="gold" data-title="From Prison to Palace" data-num="XII" style="--accent: #f0c060">
+        <div class="g-media" aria-hidden="true">
+            <div class="g-frame">
+                <img src="static/image/genesis/12-joseph-pharaoh.webp" srcset="static/image/genesis/12-joseph-pharaoh-sm.webp 760w, static/image/genesis/12-joseph-pharaoh.webp 1400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: 50% 40%">
+                <div class="g-tint"></div>
+            </div>
+            <div class="g-shade"></div>
+            <div class="g-numeral">XII</div>
+        </div>
+        <div class="g-content">
+            <header class="g-head g-card">
+                <span class="g-chip"><i class="fas fa-book-open"></i> Genesis 39–41</span>
+                <h2 class="g-title-split">From Prison to Palace</h2>
+                <p class="g-kicker">Faithful in the dark</p>
+            </header>
+            <article class="g-story g-card">
+                <p>Sold as a slave to Potiphar, Joseph works so well that he is put in charge of the whole house. When Potiphar's wife tries to seduce him, he runs, and she falsely accuses him. Joseph is thrown into prison.</p>
+                <p>Even there, the LORD is with Joseph. He interprets the dreams of Pharaoh's cupbearer and baker, but the freed cupbearer forgets him for two more years.</p>
+                <p>Then Pharaoh dreams of seven fat cows eaten by seven thin ones. Joseph explains: seven years of plenty, then seven of famine. Pharaoh makes him ruler over all Egypt, at just thirty years old.</p>
+            </article>
+            <figure class="g-verse g-card">
+                <blockquote>“It is not in me: God shall give Pharaoh an answer of peace.”</blockquote>
+                <figcaption>Genesis 41:16 (KJV)</figcaption>
+            </figure>
+            <p class="g-point g-card"><i class="fas fa-lightbulb"></i> <span><b>Why it matters:</b> In slavery and in prison, God was quietly preparing Joseph to save many lives.</span></p>
+            <figure class="g-credit">Joseph interpreting Pharaoh&#x27;s dream, an engraving by Gustave Doré (public domain)</figure>
+        </div>
+    </section>
+    <section class="g-scene left" id="reunion" data-mode="light" data-title="Forgiveness and Home" data-num="XIII" style="--accent: #ffe2a0">
+        <div class="g-media" aria-hidden="true">
+            <div class="g-frame">
+                <img src="static/image/genesis/13-joseph-reunion.webp" srcset="static/image/genesis/13-joseph-reunion-sm.webp 760w, static/image/genesis/13-joseph-reunion.webp 1400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: 50% 40%">
+                <div class="g-tint"></div>
+            </div>
+            <div class="g-shade"></div>
+            <div class="g-numeral">XIII</div>
+        </div>
+        <div class="g-content">
+            <header class="g-head g-card">
+                <span class="g-chip"><i class="fas fa-book-open"></i> Genesis 42–50</span>
+                <h2 class="g-title-split">Forgiveness and Home</h2>
+                <p class="g-kicker">Tears, reunion and a promise for the future</p>
+            </header>
+            <article class="g-story g-card">
+                <p>Famine drives Joseph's brothers to Egypt to buy grain. They bow before him without knowing who he is. Joseph tests them, and Judah, who once sold him, now offers himself as a slave in young Benjamin's place.</p>
+                <p>Joseph can hold back no longer. Weeping, he says <em>"I am Joseph"</em> and forgives them. Old Jacob learns his son is alive, and the whole family of seventy settles in Egypt.</p>
+                <p>Jacob blesses his sons and foretells that the sceptre will not depart from Judah. After Jacob dies, Joseph comforts his frightened brothers. Genesis ends with Joseph's last request: when God brings them home, carry my bones with you.</p>
+            </article>
+            <figure class="g-verse g-card">
+                <blockquote>“Ye thought evil against me; but God meant it unto good… to save much people alive.”</blockquote>
+                <figcaption>Genesis 50:20 (KJV)</figcaption>
+            </figure>
+            <p class="g-point g-card"><i class="fas fa-lightbulb"></i> <span><b>Why it matters:</b> God can turn even the worst evil into salvation.</span></p>
+            <figure class="g-credit">Joseph making himself known to his brothers, an engraving by Gustave Doré (public domain)</figure>
+        </div>
+    </section>
     </main>
+
+    <!-- ================= OUTRO ================= -->
+    <section class="g-outro" id="christ">
+        <div class="g-outro-inner">
+            <span class="g-eyebrow" data-reveal="up">The thread that runs through it all</span>
+            <h2 class="g-overview-title" data-reveal="up">Genesis points to Jesus</h2>
+            <p class="g-overview-text" data-reveal="up">Genesis ends with a promise still waiting to come true. Again and again, it points ahead to the Saviour.</p>
+            <div class="g-christ-grid">
+                <article class="g-christ" data-reveal="up"><i class="fas fa-shield-halved"></i><h3>The Seed who crushes the serpent</h3><p>Promised in Eden (Genesis 3:15), Jesus defeats sin, death and the devil on the cross.</p><small>Galatians 4:4 · 1 John 3:8</small></article>
+                <article class="g-christ" data-reveal="up" style="--d:.1s"><i class="fas fa-earth-asia"></i><h3>The blessing for every nation</h3><p>God promised to bless all families through Abraham's seed (Genesis 12:3), and that seed is Christ.</p><small>Galatians 3:8, 16</small></article>
+                <article class="g-christ" data-reveal="up" style="--d:.2s"><i class="fas fa-dove"></i><h3>The Lamb God provides</h3><p>On Moriah God spared Isaac and provided a ram (Genesis 22:8). He didn't spare His own Son.</p><small>John 1:29 · Romans 8:32</small></article>
+                <article class="g-christ" data-reveal="up" style="--d:.3s"><i class="fas fa-crown"></i><h3>The rejected brother who saves</h3><p>Betrayed by his brothers, Joseph became their saviour (Genesis 50:20). So did Jesus.</p><small>Acts 2:23–24 · Acts 7:9–13</small></article>
+            </div>
+            <div class="g-outro-actions" data-reveal="up">
+                <a href="bible.html" class="btn"><i class="fas fa-book-bible"></i> Back to the Bible</a>
+                <a href="#top" class="btn btn-ghost g-totop"><i class="fas fa-arrow-up"></i> Read again</a>
+            </div>
+            <p class="g-art-note" data-reveal="up">Engravings by Gustave Doré (1866), public domain. Scripture quotations from the King James Version.</p>
+        </div>
+    </section>
+
+    <!-- chapter rail (large screens) -->
+    <nav class="g-rail" aria-label="Genesis stories">
+        <ol>
+            <li><a href="#creation" data-target="creation"><span class="g-dot"></span><span class="g-rail-label">I · In the Beginning</span></a></li>
+            <li><a href="#fall" data-target="fall"><span class="g-dot"></span><span class="g-rail-label">II · The Fall</span></a></li>
+            <li><a href="#cain" data-target="cain"><span class="g-dot"></span><span class="g-rail-label">III · Cain and Abel</span></a></li>
+            <li><a href="#flood" data-target="flood"><span class="g-dot"></span><span class="g-rail-label">IV · Noah and the Flood</span></a></li>
+            <li><a href="#babel" data-target="babel"><span class="g-dot"></span><span class="g-rail-label">V · The Tower of Babel</span></a></li>
+            <li><a href="#abraham" data-target="abraham"><span class="g-dot"></span><span class="g-rail-label">VI · The Call of Abraham</span></a></li>
+            <li><a href="#sodom" data-target="sodom"><span class="g-dot"></span><span class="g-rail-label">VII · Hagar, the Covenant and Sodom</span></a></li>
+            <li><a href="#isaac" data-target="isaac"><span class="g-dot"></span><span class="g-rail-label">VIII · Isaac, the Son of Promise</span></a></li>
+            <li><a href="#jacob" data-target="jacob"><span class="g-dot"></span><span class="g-rail-label">IX · Rebekah, Esau and Jacob</span></a></li>
+            <li><a href="#ladder" data-target="ladder"><span class="g-dot"></span><span class="g-rail-label">X · Jacob Becomes Israel</span></a></li>
+            <li><a href="#joseph" data-target="joseph"><span class="g-dot"></span><span class="g-rail-label">XI · Joseph and His Brothers</span></a></li>
+            <li><a href="#egypt" data-target="egypt"><span class="g-dot"></span><span class="g-rail-label">XII · From Prison to Palace</span></a></li>
+            <li><a href="#reunion" data-target="reunion"><span class="g-dot"></span><span class="g-rail-label">XIII · Forgiveness and Home</span></a></li>
+        </ol>
+    </nav>
+
+    <!-- current story + chapter list (phones and tablets) -->
+    <div class="g-now" hidden>
+        <button type="button" class="g-now-btn" aria-expanded="false" aria-controls="g-index">
+            <span class="g-now-ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"></circle><circle class="fill" cx="18" cy="18" r="15.5"></circle></svg><b class="g-now-num">I</b></span>
+            <span class="g-now-title">In the Beginning</span>
+            <i class="fas fa-list-ul"></i>
+        </button>
+        <ol class="g-index" id="g-index" hidden>
+            <li><a href="#creation" data-target="creation"><b>I</b> In the Beginning <small>Genesis 1–2</small></a></li>
+            <li><a href="#fall" data-target="fall"><b>II</b> The Fall <small>Genesis 3</small></a></li>
+            <li><a href="#cain" data-target="cain"><b>III</b> Cain and Abel <small>Genesis 4–5</small></a></li>
+            <li><a href="#flood" data-target="flood"><b>IV</b> Noah and the Flood <small>Genesis 6–9</small></a></li>
+            <li><a href="#babel" data-target="babel"><b>V</b> The Tower of Babel <small>Genesis 10–11</small></a></li>
+            <li><a href="#abraham" data-target="abraham"><b>VI</b> The Call of Abraham <small>Genesis 12–15</small></a></li>
+            <li><a href="#sodom" data-target="sodom"><b>VII</b> Hagar, the Covenant and Sodom <small>Genesis 16–19</small></a></li>
+            <li><a href="#isaac" data-target="isaac"><b>VIII</b> Isaac, the Son of Promise <small>Genesis 20–23</small></a></li>
+            <li><a href="#jacob" data-target="jacob"><b>IX</b> Rebekah, Esau and Jacob <small>Genesis 24–27</small></a></li>
+            <li><a href="#ladder" data-target="ladder"><b>X</b> Jacob Becomes Israel <small>Genesis 28–36</small></a></li>
+            <li><a href="#joseph" data-target="joseph"><b>XI</b> Joseph and His Brothers <small>Genesis 37–38</small></a></li>
+            <li><a href="#egypt" data-target="egypt"><b>XII</b> From Prison to Palace <small>Genesis 39–41</small></a></li>
+            <li><a href="#reunion" data-target="reunion"><b>XIII</b> Forgiveness and Home <small>Genesis 42–50</small></a></li>
+        </ol>
+    </div>
+
     <script src="static/js/config.js"></script>
     <script src="static/js/api.js"></script>
     <script src="static/js/layout.js"></script>
